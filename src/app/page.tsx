@@ -1,17 +1,17 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { TapeMarquee } from "@/components/TapeMarquee";
-import { Stats } from "@/components/Stats";
 import { Sections } from "@/components/Sections";
-import { WaysToSend } from "@/components/WaysToSend";
-import { PriceExplorer } from "@/components/PriceExplorer";
-import { TrackDemo } from "@/components/TrackDemo";
-import { Included } from "@/components/Included";
-import { CanISend } from "@/components/CanISend";
-import { Business } from "@/components/Business";
-import { Coverage } from "@/components/Coverage";
-import { Faq } from "@/components/Faq";
-import { ClosingCta } from "@/components/ClosingCta";
+import { RouteStrip } from "@/components/sections/RouteStrip";
+import { Stats } from "@/components/sections/Stats";
+import { Prices } from "@/components/sections/Prices";
+import { WaysToSend } from "@/components/sections/WaysToSend";
+import { Tracking } from "@/components/sections/Tracking";
+import { Included } from "@/components/sections/Included";
+import { Business } from "@/components/sections/Business";
+import { CanISend } from "@/components/sections/CanISend";
+import { Coverage } from "@/components/sections/Coverage";
+import { Faq } from "@/components/sections/Faq";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Footer } from "@/components/Footer";
 import { StickyCta } from "@/components/StickyCta";
 
@@ -21,16 +21,16 @@ export default function Page() {
       <Nav />
       <main>
         <Hero />
-        <TapeMarquee />
+        <RouteStrip />
         <Stats />
         <Sections
           blocks={{
+            prices: <Prices />,
             ways: <WaysToSend />,
-            prices: <PriceExplorer />,
-            track: <TrackDemo />,
+            track: <Tracking />,
             included: <Included />,
-            canISend: <CanISend />,
             business: <Business />,
+            canISend: <CanISend />,
             coverage: <Coverage />,
           }}
         />

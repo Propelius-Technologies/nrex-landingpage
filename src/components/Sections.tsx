@@ -3,14 +3,17 @@
 import type { ReactNode } from "react";
 import { useMode } from "@/lib/mode";
 
-type Key = "ways" | "prices" | "track" | "included" | "canISend" | "business" | "coverage";
+type Key = "prices" | "ways" | "track" | "included" | "business" | "canISend" | "coverage";
 
+/**
+ * Personal and Business visitors see the same sections in a different order,
+ * so each audience meets its own offer first.
+ */
 const order: Record<"individual" | "business", Key[]> = {
-  individual: ["ways", "prices", "track", "included", "canISend", "business", "coverage"],
+  individual: ["prices", "ways", "track", "included", "business", "canISend", "coverage"],
   business: ["business", "prices", "track", "included", "ways", "coverage", "canISend"],
 };
 
-/** Reorders the middle of the page so each audience sees its own offer first. */
 export function Sections({ blocks }: { blocks: Record<Key, ReactNode> }) {
   const { mode } = useMode();
   return (

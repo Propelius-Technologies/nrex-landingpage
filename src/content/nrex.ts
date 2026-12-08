@@ -9,7 +9,7 @@ export const VAT = 0.2;
 export type ServiceId = "standard" | "nextDay" | "sameDay";
 
 export const services: Record<ServiceId, { name: string; eta: string; blurb: string }> = {
-  standard: { name: "Standard", eta: "2–3 working days", blurb: "Drop at a ParcelShop or locker" },
+  standard: { name: "Standard", eta: "2-3 working days", blurb: "Drop at a ParcelShop or locker" },
   nextDay: { name: "Next Day", eta: "Tomorrow", blurb: "Book before cut-off, there tomorrow" },
   sameDay: { name: "Same Day", eta: "Today, within hours", blurb: "Collected and delivered today" },
 };
@@ -22,13 +22,13 @@ export const weightBands: {
   maxKg: number;
   prices: Record<ServiceId, number | null>;
 }[] = [
-  { id: "xs", label: "Small packet", short: "0–1kg", maxKg: 1, prices: { standard: 2.11, nextDay: 2.95, sameDay: 25 } },
-  { id: "s", label: "Packet", short: "1–2kg", maxKg: 2, prices: { standard: 2.65, nextDay: 3.35, sameDay: 27 } },
-  { id: "m", label: "Standard", short: "2–5kg", maxKg: 5, prices: { standard: 3.45, nextDay: 4.14, sameDay: 30 } },
-  { id: "l", label: "Medium", short: "5–10kg", maxKg: 10, prices: { standard: 4.5, nextDay: 5.2, sameDay: null } },
-  { id: "xl", label: "Large", short: "10–15kg", maxKg: 15, prices: { standard: 6.25, nextDay: 6.95, sameDay: null } },
-  { id: "xxl", label: "Extra large", short: "15–25kg", maxKg: 25, prices: { standard: 8.95, nextDay: 9.65, sameDay: null } },
-  { id: "h", label: "Heavy", short: "25–30kg", maxKg: 30, prices: { standard: 13.5, nextDay: 14.2, sameDay: null } },
+  { id: "xs", label: "Small packet", short: "0-1kg", maxKg: 1, prices: { standard: 2.11, nextDay: 2.95, sameDay: 25 } },
+  { id: "s", label: "Packet", short: "1-2kg", maxKg: 2, prices: { standard: 2.65, nextDay: 3.35, sameDay: 27 } },
+  { id: "m", label: "Standard", short: "2-5kg", maxKg: 5, prices: { standard: 3.45, nextDay: 4.14, sameDay: 30 } },
+  { id: "l", label: "Medium", short: "5-10kg", maxKg: 10, prices: { standard: 4.5, nextDay: 5.2, sameDay: null } },
+  { id: "xl", label: "Large", short: "10-15kg", maxKg: 15, prices: { standard: 6.25, nextDay: 6.95, sameDay: null } },
+  { id: "xxl", label: "Extra large", short: "15-25kg", maxKg: 25, prices: { standard: 8.95, nextDay: 9.65, sameDay: null } },
+  { id: "h", label: "Heavy", short: "25-30kg", maxKg: 30, prices: { standard: 13.5, nextDay: 14.2, sameDay: null } },
 ];
 
 export const STANDARD_RATE = 3.49;
@@ -46,7 +46,7 @@ export const stats: { value?: number; suffix?: string; display?: string; label: 
   { value: 200, suffix: "+", label: "Countries & territories" },
   { value: 2800, suffix: "+", label: "Locker drop-off points" },
   { display: "Free", label: "Live tracking on every parcel" },
-  { display: "1–3h", label: "Support reply time" },
+  { display: "1-3h", label: "Support reply time" },
 ];
 
 export const included = [
@@ -99,7 +99,7 @@ export const faqs = [
   },
   {
     q: "How long do deliveries take?",
-    a: "Standard parcels typically arrive in 2–3 working days, Next Day arrives tomorrow when booked before the cut-off, and Same Day is collected and delivered within hours.",
+    a: "Standard parcels typically arrive in 2-3 working days, Next Day arrives tomorrow when booked before the cut-off, and Same Day is collected and delivered within hours.",
   },
   {
     q: "Can businesses reclaim VAT?",
@@ -107,7 +107,7 @@ export const faqs = [
   },
   {
     q: "How fast does support reply?",
-    a: "Our team replies within 1–3 business hours by email at support@nrex.uk or by phone on 0330 133 9817. Logged-in customers can raise a tracked ticket from their profile.",
+    a: "Our team replies within 1-3 business hours by email at support@nrex.uk or by phone on 0330 133 9817. Logged-in customers can raise a tracked ticket from their profile.",
   },
 ];
 
@@ -150,10 +150,26 @@ export const contact = {
   email: "support@nrex.uk",
   phone: "0330 133 9817",
   phoneHref: "tel:03301339817",
-  replyTime: "1–3 business hours",
+  replyTime: "1-3 business hours",
 };
 
 export const site = "https://nrex.uk";
+
+/**
+ * NREX's own brand photography, served from the live site's CMS.
+ * Before launch, copy these into /public so the page doesn't depend on it.
+ */
+const cms = (id: string) => `https://aqganetkfhmxflwovtnj.supabase.co/storage/v1/object/public/cms-media/${id}.webp`;
+export const photos = {
+  hero: { src: cms("1787203508607-2nejmlxpejb"), w: 1024, h: 1536, alt: "NREX courier loading taped parcels into a van" },
+  locker: { src: cms("1787203675460-ze81ulsn3rb"), w: 1200, h: 800, alt: "Parcel being placed into an NREX locker" },
+  shop: { src: cms("1787203561417-i54y6jnbq6"), w: 1200, h: 800, alt: "Parcel handed over at a ParcelShop counter" },
+  collect: { src: cms("1788788217916-u68b8ormcu"), w: 1080, h: 1080, alt: "NREX courier collecting a parcel at a front door" },
+  tracking: { src: cms("1788863340970-qszynqelpt"), w: 1080, h: 1080, alt: "Customer checking parcel tracking on her phone" },
+  seller: { src: cms("1788240627200-nauaikncg2o"), w: 1440, h: 1440, alt: "Online seller taping an order shut at her desk" },
+  van: { src: cms("1789987663654-z494q1c6b8e"), w: 1200, h: 800, alt: "NREX van parked outside a house" },
+  handover: { src: cms("1788863577349-taqp3a38j"), w: 1200, h: 800, alt: "Parcel sealed with NREX tape being handed over" },
+};
 
 export function cityHref(slug: string | null) {
   return slug ? `${site}/our-locations/${slug}` : `${site}/our-locations`;

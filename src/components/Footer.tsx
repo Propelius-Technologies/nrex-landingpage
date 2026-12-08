@@ -1,14 +1,14 @@
-import { Logo } from "@/components/ui/Brand";
+import { Logo } from "@/components/ui/Logo";
 import { contact, site } from "@/content/nrex";
 
 const cols = [
   {
     title: "Send",
     links: [
-      ["Send a parcel", "#quote"],
+      ["Get a price", "#quote"],
       ["Track a parcel", "#track"],
-      ["Returns", "#quote"],
       ["Prices", "#prices"],
+      ["What you can't send", `${site}/prohibited-items`],
     ],
   },
   {
@@ -24,7 +24,7 @@ const cols = [
     title: "Business",
     links: [
       ["Bulk sending", `${site}/bulk-send-courier`],
-      ["Marketplace integrations", "#business"],
+      ["Business accounts", "#business"],
       ["Become a partner", `${site}/contact-us`],
       ["Blog", `${site}/blogs`],
     ],
@@ -33,8 +33,7 @@ const cols = [
     title: "Help",
     links: [
       ["Contact us", `${site}/contact-us`],
-      ["What you can't send", `${site}/prohibited-items`],
-      ["Terms & conditions", site],
+      ["Terms and conditions", site],
       ["Privacy policy", site],
     ],
   },
@@ -42,30 +41,31 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="bg-paper-100 px-5 pb-28 pt-20 md:pb-12">
-      <div className="mx-auto max-w-[1240px]">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.2fr_repeat(4,1fr)] md:gap-12">
+    <footer className="border-t border-line px-5 pb-28 pt-16 md:pb-12">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_repeat(4,1fr)] md:gap-10">
           <div className="col-span-2 md:col-span-1">
             <Logo />
-            <p className="mt-5 max-w-[30ch] text-[14px] leading-relaxed text-ink-500">
-              Smart parcel booking for individuals and businesses across the UK and beyond.
+            <p className="mt-4 max-w-[32ch] text-[14px] leading-relaxed text-ink-2">
+              Parcel booking for people and businesses across the UK and beyond.
             </p>
-            <div className="mt-5 space-y-1 text-[14px]">
-              <a href={`mailto:${contact.email}`} className="block font-semibold text-forest-900 hover:text-brand-600">
+            <p className="mt-4 text-[14px] leading-relaxed text-ink-2">
+              <a href={`mailto:${contact.email}`} className="font-semibold text-ink hover:text-accent-text">
                 {contact.email}
               </a>
-              <a href={contact.phoneHref} className="block font-semibold text-forest-900 hover:text-brand-600">
+              <br />
+              <a href={contact.phoneHref} className="font-semibold text-ink hover:text-accent-text">
                 {contact.phone}
               </a>
-            </div>
+            </p>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <div className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-400">{c.title}</div>
+              <h3 className="text-[14px] font-semibold text-ink">{c.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map(([l, h]) => (
                   <li key={l}>
-                    <a href={h} className="text-[14px] text-ink-700 transition-colors hover:text-brand-600">
+                    <a href={h} className="text-[14px] text-ink-2 transition-colors hover:text-ink">
                       {l}
                     </a>
                   </li>
@@ -74,9 +74,9 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-ink-900/10 pt-6 text-[13px] text-ink-400 sm:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-2 border-t border-line pt-6 text-[13px] text-ink-3 sm:flex-row">
           <span>© {new Date().getFullYear()} NREX. All rights reserved.</span>
-          <span>Prices shown include VAT unless marked + VAT.</span>
+          <span>Prices include VAT unless marked + VAT.</span>
         </div>
       </div>
     </footer>

@@ -1,154 +1,135 @@
 @import "tailwindcss";
 
 /*
-  NREX design system
-  Evolved from the existing NREX green (#14793F) and the green parcel tape
-  that already wraps every NREX box. Three ideas carry the whole page:
+  NREX design system, v2
 
-  1. Forest + paper. Deep forest greens for dark "night shift" sections,
-     a warm paper/kraft base for light sections (the colour of a box).
-  2. Volt is the one loud accent. A fresh lime used only for prices,
-     live state and the single most important action in a view.
-  3. Tape. The NREX tape strip is the signature motif: dividers,
-     marquees and highlights are all "taped" on.
+  Design read: consumer + small-seller parcel booking in the UK. Trust-first
+  commerce, brand-led, light by default with a full dark mode.
+  Dials: variance 6, motion 5, density 4.
+
+  Colour: cool neutral greys with ONE accent, the existing NREX green
+  (#14793F). No second accent anywhere on the page.
+
+  Shape system (follow everywhere):
+    - Containers, photos, panels:   20px  (rounded-[20px])
+    - Nested surfaces inside them:  12px  (rounded-xl)
+    - Buttons, inputs, chips, tabs: full pill (rounded-full)
+
+  Type: Bricolage Grotesque (already the live site's heading face) for
+  display, Geist for text, Geist Mono for tracking numbers only.
 */
-
-@theme {
-  --color-forest-950: #03140c;
-  --color-forest-900: #062217;
-  --color-forest-850: #0a2d1e;
-  --color-forest-800: #0e3a27;
-  --color-forest-700: #12513a;
-
-  --color-brand-700: #0f5e31;
-  --color-brand-600: #14793f;
-  --color-brand-500: #1f9d52;
-  --color-brand-400: #3dbb6c;
-  --color-brand-100: #dcefe2;
-  --color-brand-50: #eef7f0;
-
-  --color-volt-400: #c8f56a;
-  --color-volt-300: #d9fa93;
-
-  --color-paper-50: #fbf9f4;
-  --color-paper-100: #f5f1e8;
-  --color-paper-200: #ebe4d4;
-  --color-kraft-300: #d9c39a;
-  --color-kraft-400: #c8a873;
-  --color-kraft-500: #b38d55;
-
-  --color-ink-900: #0d1a14;
-  --color-ink-700: #2c3a33;
-  --color-ink-500: #5d6b64;
-  --color-ink-400: #808c86;
-
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-heavy: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 :root {
   color-scheme: light;
-  /* z-index scale: content 0, sticky cta 35, nav 40, menu 45, grain 60 */
+  --bg: #f3f5f3;
+  --surface: #fbfcfb;
+  --sunken: #e8ece9;
+  --line: rgba(17, 22, 19, 0.1);
+  --line-strong: rgba(17, 22, 19, 0.18);
+  --ink: #111613;
+  --ink-2: #47514b;
+  --ink-3: #5c6660;
+  --accent: #14793f;
+  --accent-hover: #0f6936;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0eee4;
+  --accent-text: #0f6936;
+  --danger: #b42318;
+  --shadow: 0 1px 2px rgba(17, 40, 26, 0.06), 0 12px 32px -18px rgba(17, 40, 26, 0.28);
+
+  /* z-index scale: sticky cta 35, nav 40, menu 45, grain 60 */
   --z-cta: 35;
   --z-nav: 40;
   --z-menu: 45;
   --z-grain: 60;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f0d;
+    --surface: #131916;
+    --sunken: #0f1411;
+    --line: rgba(238, 242, 239, 0.1);
+    --line-strong: rgba(238, 242, 239, 0.2);
+    --ink: #eef2ef;
+    --ink-2: #b6c0ba;
+    --ink-3: #97a19b;
+    --accent: #2fa25c;
+    --accent-hover: #3bb56a;
+    --accent-ink: #04140b;
+    --accent-soft: rgba(47, 162, 92, 0.16);
+    --accent-text: #63c98d;
+    --danger: #f97066;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-danger: var(--danger);
+
+  /* Fixed brand values for the tape and the colour-block CTA. */
+  --color-brand: #14793f;
+  --color-brand-deep: #0d5a2e;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-soft: var(--shadow);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 html {
-  background: var(--color-paper-100);
+  background: var(--bg);
 }
 
 body {
-  background: var(--color-paper-100);
-  color: var(--color-ink-900);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-volt-400);
-  color: var(--color-forest-950);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 96;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 
-/* Subtle paper grain on a fixed layer, never repaints on scroll. */
+/* Fine grain on a fixed layer so it never repaints on scroll. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: var(--z-grain);
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.12  0 0 0 0 0.1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* NREX tape: green strip with a printed repeat and a soft sheen. */
+/* NREX parcel tape, the brand's one signature motif. */
 .tape {
-  background-color: var(--color-brand-600);
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.12)),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 7px);
-  color: white;
-  box-shadow: 0 10px 30px -14px rgba(6, 34, 23, 0.6);
-}
-
-/* Kraft cardboard surface for the parcel. */
-.kraft {
-  background-color: var(--color-kraft-400);
-  background-image:
-    radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.18), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(90, 60, 20, 0.05) 0 1px, transparent 1px 5px);
-}
-
-/* Dotted backdrop used on dark sections. */
-.dots-dark {
-  background-image: radial-gradient(rgba(200, 245, 106, 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.dots-light {
-  background-image: radial-gradient(rgba(13, 26, 20, 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Card shell used across light sections. */
-.card {
-  border-radius: 1.75rem;
-  background: var(--color-paper-50);
-  box-shadow:
-    0 0 0 1px rgba(13, 26, 20, 0.06),
-    0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 30px 60px -40px rgba(6, 34, 23, 0.35);
-}
-.card-dark {
-  border-radius: 1.75rem;
-  background: var(--color-forest-850);
-  box-shadow:
-    0 0 0 1px rgba(200, 245, 106, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-/* 3D parcel */
-.scene {
-  perspective: 1100px;
-}
-.preserve {
-  transform-style: preserve-3d;
-}
-.face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
+  background-color: var(--color-brand);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.1));
+  color: #fff;
 }
 
 @keyframes marquee {
@@ -160,44 +141,7 @@ body::after {
   }
 }
 .animate-marquee {
-  animation: marquee 38s linear infinite;
-}
-.animate-marquee-fast {
-  animation: marquee 22s linear infinite;
-}
-
-@keyframes livePulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(200, 245, 106, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(200, 245, 106, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(200, 245, 106, 0);
-  }
-}
-.live-dot {
-  animation: livePulse 2s infinite;
-}
-
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-.floaty {
-  animation: floaty 6s ease-in-out infinite;
-}
-
-@keyframes dash {
-  to {
-    stroke-dashoffset: 0;
-  }
+  animation: marquee 50s linear infinite;
 }
 
 /* Lenis */
@@ -212,63 +156,36 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Range input, styled once for every slider on the page. */
+/* Range input */
 input[type="range"].range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px;
+  height: 6px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--color-brand-500) 0%,
-    var(--color-brand-500) var(--fill, 50%),
-    rgba(13, 26, 20, 0.1) var(--fill, 50%)
-  );
-  outline: none;
-}
-input[type="range"].range-dark {
-  background: linear-gradient(
-    90deg,
-    var(--color-volt-400) 0%,
-    var(--color-volt-400) var(--fill, 50%),
-    rgba(255, 255, 255, 0.12) var(--fill, 50%)
-  );
+  background: linear-gradient(90deg, var(--accent) 0 var(--fill, 0%), var(--line-strong) var(--fill, 0%));
 }
 input[type="range"].range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
-  background: white;
-  border: 6px solid var(--color-brand-600);
-  box-shadow: 0 6px 16px -4px rgba(6, 34, 23, 0.5);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow);
   cursor: grab;
-  transition: transform 200ms var(--ease-spring);
-}
-input[type="range"].range-dark::-webkit-slider-thumb {
-  border-color: var(--color-volt-400);
-  background: var(--color-forest-950);
-}
-input[type="range"].range::-webkit-slider-thumb:active {
-  transform: scale(1.15);
-  cursor: grabbing;
 }
 input[type="range"].range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
-  background: white;
-  border: 6px solid var(--color-brand-600);
+  background: var(--surface);
+  border: 2px solid var(--accent);
   cursor: grab;
-}
-input[type="range"].range-dark::-moz-range-thumb {
-  border-color: var(--color-volt-400);
-  background: var(--color-forest-950);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-500);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
