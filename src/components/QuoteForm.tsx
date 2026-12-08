@@ -229,7 +229,7 @@ export function QuoteForm() {
                   } ${on ? "bg-brand text-white" : "hover:bg-paper-2"}`}
                 >
                   <span className={`field ${on ? "text-white/75" : "text-lnk-2"}`}>{services[id].name}</span>
-                  <span className="font-label mt-1.5 text-[clamp(1.35rem,2.4vw,1.9rem)]">
+                  <span className="font-label mt-1.5 text-[clamp(1.25rem,1.9vw,1.6rem)]">
                     <Rolling text={p === null ? "Call" : formatPrice(incVat(p))} />
                   </span>
                   <span className={`mt-1 text-[12px] leading-tight ${on ? "text-white/80" : "text-lnk-2"}`}>{services[id].eta}</span>

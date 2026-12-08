@@ -67,7 +67,7 @@ export function Business() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <div className="field text-lnk-2">Parcels in this batch</div>
-                <div className="font-label mt-2 text-[clamp(4rem,9vw,7rem)] tabular-nums">{parcels.toLocaleString("en-GB")}</div>
+                <div className="font-label mt-2 text-[clamp(3rem,5.6vw,5rem)] tabular-nums">{parcels.toLocaleString("en-GB")}</div>
               </div>
               <div className="pb-3 text-right">
                 <div className="field text-lnk-2">Rate band</div>
@@ -108,7 +108,7 @@ export function Business() {
               </div>
               <div className="flex items-baseline justify-between border-y-[3px] border-double border-lnk py-4">
                 <dt className="font-sans text-[15px] font-semibold">You save vs £{STANDARD_RATE.toFixed(2)} each</dt>
-                <dd className="font-label text-[clamp(2.25rem,4vw,3.25rem)] text-brand">
+                <dd className="font-label text-[clamp(1.75rem,2.8vw,2.5rem)] text-brand">
                   <Rolling text={money(saving)} />
                 </dd>
               </div>

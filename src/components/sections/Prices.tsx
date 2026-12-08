@@ -56,7 +56,7 @@ export function Prices() {
                 <span className="field text-white/55">Weight</span>
                 <span className="field text-white/55">{band.label}</span>
               </div>
-              <div className="font-label mt-2 text-[clamp(3rem,6.5vw,5.5rem)] text-[#5fd08f]">
+              <div className="font-label mt-2 text-[clamp(2.5rem,4.4vw,4rem)] text-[#5fd08f]">
                 <Rolling text={band.short} />
               </div>
             </div>
@@ -127,7 +127,7 @@ export function Prices() {
                   </div>
                   <div className="flex items-center gap-0">
                     <div className={`perf-y h-[70%] ${hot ? "opacity-60 [--lnk-line:rgba(255,255,255,.5)]" : ""}`} />
-                    <div className="font-label pl-4 pr-6 text-right text-[clamp(1.9rem,3.6vw,3rem)] md:px-8">
+                    <div className="font-label pl-4 pr-6 text-right text-[clamp(1.6rem,2.5vw,2.25rem)] md:px-8">
                       <Rolling text={show(p)} />
                     </div>
                   </div>
