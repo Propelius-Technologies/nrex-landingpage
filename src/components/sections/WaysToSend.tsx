@@ -43,7 +43,7 @@ export function WaysToSend() {
   const w = ways[active];
 
   return (
-    <section id="ways" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+    <section id="ways" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-16 md:py-24">
       <SectionHead
         lines={["Three ways", "to hand it over"]}
         aside="Pick whatever fits your day. Every option gets the same price and the same tracking."

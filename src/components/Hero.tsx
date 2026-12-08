@@ -30,7 +30,7 @@ export function Hero() {
   const c = copy[mode];
 
   return (
-    <section id="top" className="relative mx-auto max-w-[1360px] px-5 pb-10 pt-6 md:pt-10 lg:pb-14">
+    <section id="top" className="relative mx-auto max-w-[1360px] px-5 pb-14 pt-6 md:pt-10 lg:pb-20">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
         {/* Words + label */}
         <div className="relative z-10 lg:col-span-7">

@@ -145,7 +145,7 @@ export function Coverage() {
   const active = pts.find((p) => p.name === hover);
 
   return (
-    <section id="coverage" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+    <section id="coverage" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-16 md:py-24">
       <SectionHead
         lines={["Same price", "to any UK address"]}
         aside="City centres and rural postcodes alike, across England, Scotland, Wales and Northern Ireland. Pick a city for local drop-off and collection options."

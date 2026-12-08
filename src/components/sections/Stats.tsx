@@ -34,7 +34,7 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
 /** Four facts printed as the fields of one long manifest label. */
 export function Stats() {
   return (
-    <section className="mx-auto max-w-[1360px] px-5 pb-8 pt-4">
+    <section className="mx-auto max-w-[1360px] px-5 pb-10 pt-8 md:pb-12 md:pt-12">
       <dl className="grid grid-cols-2 overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label lg:grid-cols-4">
         {stats.map((s, i) => (
           <div

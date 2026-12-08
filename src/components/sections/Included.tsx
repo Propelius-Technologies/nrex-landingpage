@@ -17,7 +17,7 @@ const icons = [MapTrifold, Clock, Camera, ShieldCheck, HouseLine, ArrowsClockwis
 /** Eight inclusions printed as the ruled fields of one big label. */
 export function Included() {
   return (
-    <section className="mx-auto max-w-[1360px] px-5 py-12 md:py-16">
+    <section className="mx-auto max-w-[1360px] px-5 py-16 md:py-24">
       <SectionHead
         lines={["Included on", "every label"]}
         aside="Low prices without the usual catches. None of these cost extra, on any service."

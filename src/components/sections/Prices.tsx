@@ -19,7 +19,7 @@ export function Prices() {
   const show = (n: number | null) => (n === null ? "Call" : formatPrice(vat ? incVat(n) : n));
 
   return (
-    <section id="prices" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+    <section id="prices" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-16 md:py-24">
       <SectionHead
         lines={["One price.", "Set by weight."]}
         aside="No surcharges for postcode or size band. Drag the scale to your parcel's weight and the price you see is the price you pay."

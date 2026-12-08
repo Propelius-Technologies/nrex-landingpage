@@ -7,7 +7,7 @@ import { Tape } from "@/components/ui/Tape";
 /** The box gets sealed: a green block crossed with tape, holding one last label. */
 export function ClosingCta() {
   return (
-    <section className="relative overflow-hidden bg-brand py-16 text-white md:py-24">
+    <section className="relative overflow-hidden bg-brand py-20 text-white md:py-28">
       <Tape deep className="absolute -left-10 top-10 h-12 w-[130%] -rotate-[4deg] opacity-90" repeat={30} />
       <Tape deep className="absolute -left-10 bottom-12 h-12 w-[130%] rotate-[3deg] opacity-90" repeat={30} />
 

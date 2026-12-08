@@ -39,7 +39,7 @@ export function Tracking() {
   }, [inView, step, run, reduce, last]);
 
   return (
-    <section id="track" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+    <section id="track" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-16 md:py-24">
       <SectionHead
         lines={["Proof at", "every scan"]}
         aside="A one-hour delivery slot, a photo when it lands, and a link your recipient can follow too. Tracking is free on every parcel."

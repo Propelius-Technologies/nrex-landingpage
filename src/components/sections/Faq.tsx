@@ -8,7 +8,7 @@ import { faqs, contact } from "@/content/nrex";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+    <section id="faq" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-16 md:py-24">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">

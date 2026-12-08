@@ -33,7 +33,7 @@ export function Business() {
   const tierLabel = tier.max === Infinity ? `${tier.min}+` : `${tier.min}-${tier.max}`;
 
   return (
-    <section id="business" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+    <section id="business" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-16 md:py-24">
       <SectionHead
         lines={["Bulk rates", "from parcel five"]}
         aside="No contract and no minimum spend. The more you send in one batch, the less each parcel costs."

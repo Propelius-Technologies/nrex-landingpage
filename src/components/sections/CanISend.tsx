@@ -26,7 +26,7 @@ export function CanISend() {
   const current = q.trim() ? matches[0] : sendables.find((x) => x.item === picked);
 
   return (
-    <section className="mx-auto max-w-[1360px] px-5 py-12 md:py-16">
+    <section className="mx-auto max-w-[1360px] px-5 py-16 md:py-24">
       <SectionHead lines={["Can I", "send it?"]} aside="Type what's going in the box. You'll get an answer before you book, not after." />
 
       <div className="mt-8 grid gap-5 lg:grid-cols-12">
