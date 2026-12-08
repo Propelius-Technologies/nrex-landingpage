@@ -8,11 +8,11 @@ import { faqs, contact } from "@/content/nrex";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-24 md:py-32">
+    <section id="faq" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <h2 className="font-label text-[clamp(3rem,7.5vw,6.5rem)] text-ink">
+            <h2 className="font-label text-[clamp(2.5rem,5.2vw,4.75rem)] text-ink">
               <span className="block">Still got</span>
               <span className="block">questions?</span>
             </h2>

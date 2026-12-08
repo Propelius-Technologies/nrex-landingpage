@@ -17,8 +17,8 @@
     - Controls, inputs, tags, buttons: 6px (rounded-md)
     - Stamps: 8px double rule
 
-  Type:
-    - .font-label  Bricolage Grotesque, condensed (wdth 75), caps. Label lettering.
+  Type: one family.
+    - .font-label  Geist 700, tight tracking. Headings, prices, label fields.
     - .field       Geist Mono caps, the small field names printed on labels.
     - Geist        everything people read in sentences.
 
@@ -123,14 +123,12 @@ body {
   color: #fff;
 }
 
-/* Label lettering: condensed caps, set tight like print on a shipping label. */
+/* Display lettering: Geist bold, tight. Used for headings, prices and label fields. */
 .font-label {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: "wdth" 75, "opsz" 96;
-  text-transform: uppercase;
-  letter-spacing: -0.012em;
-  line-height: 0.86;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
 .font-display {

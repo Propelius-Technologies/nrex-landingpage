@@ -30,7 +30,7 @@ export function Hero() {
   const c = copy[mode];
 
   return (
-    <section id="top" className="relative mx-auto max-w-[1360px] px-5 pb-20 pt-6 md:pt-10 lg:pb-28">
+    <section id="top" className="relative mx-auto max-w-[1360px] px-5 pb-10 pt-6 md:pt-10 lg:pb-14">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
         {/* Words + label */}
         <div className="relative z-10 lg:col-span-7">
@@ -41,7 +41,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease }}
-              className="font-label text-[clamp(3.1rem,6.2vw,6.25rem)] text-ink"
+              className="font-label text-[clamp(2.6rem,4.8vw,4.75rem)] text-ink"
             >
               {c.lines.map((l) => (
                 <span key={l} className="block">

@@ -17,13 +17,13 @@ const icons = [MapTrifold, Clock, Camera, ShieldCheck, HouseLine, ArrowsClockwis
 /** Eight inclusions printed as the ruled fields of one big label. */
 export function Included() {
   return (
-    <section className="mx-auto max-w-[1360px] px-5 py-24 md:py-32">
+    <section className="mx-auto max-w-[1360px] px-5 py-12 md:py-16">
       <SectionHead
         lines={["Included on", "every label"]}
         aside="Low prices without the usual catches. None of these cost extra, on any service."
       />
 
-      <div className="mt-12 overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label">
+      <div className="mt-8 overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label">
         <div className="flex items-center justify-between border-b-2 border-lnk px-6 py-3">
           <span className="field text-lnk-2">Service inclusions</span>
           <Barcode value="included" className="h-6 w-28 text-lnk" bars={30} />

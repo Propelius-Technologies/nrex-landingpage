@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function SectionHead({ lines, aside, className = "" }: { lines: ReactNode[]; aside?: ReactNode; className?: string }) {
   return (
     <Reveal className={`grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-16 ${className}`}>
-      <h2 className="font-label text-[clamp(3rem,7.5vw,6.5rem)] text-ink">
+      <h2 className="font-label text-[clamp(2.5rem,5.2vw,4.75rem)] text-ink">
         {lines.map((l, i) => (
           <span key={i} className="block">
             {l}

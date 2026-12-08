@@ -18,7 +18,7 @@ export function Tape({
   return (
     <div aria-hidden className={`tape ${deep ? "tape-deep" : ""} flex items-center overflow-hidden whitespace-nowrap ${className}`}>
       {Array.from({ length: repeat }).map((_, i) => (
-        <span key={i} className="font-label shrink-0 px-5 text-[15px] tracking-[0.04em] text-white/90">
+        <span key={i} className="font-label shrink-0 px-5 text-[14px] uppercase tracking-[0.02em] text-white/90">
           {children}
         </span>
       ))}

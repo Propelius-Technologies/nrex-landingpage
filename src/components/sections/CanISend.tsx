@@ -26,10 +26,10 @@ export function CanISend() {
   const current = q.trim() ? matches[0] : sendables.find((x) => x.item === picked);
 
   return (
-    <section className="mx-auto max-w-[1360px] px-5 py-24 md:py-32">
+    <section className="mx-auto max-w-[1360px] px-5 py-12 md:py-16">
       <SectionHead lines={["Can I", "send it?"]} aside="Type what's going in the box. You'll get an answer before you book, not after." />
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-12">
+      <div className="mt-8 grid gap-5 lg:grid-cols-12">
         {/* Declaration */}
         <div className="relative overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label lg:col-span-6">
           <div className="border-b-2 border-lnk px-6 py-3 md:px-8">
@@ -47,7 +47,7 @@ export function CanISend() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Perfume, laptop..."
                 size={1}
-                className="font-label w-full bg-transparent py-2 pl-9 text-[clamp(2rem,4vw,2.75rem)] text-lnk outline-none placeholder:text-lnk/20"
+                className="font-label w-full bg-transparent py-2 pl-9 text-[clamp(1.6rem,3vw,2.25rem)] text-lnk outline-none placeholder:text-lnk/20"
               />
               <div className="h-0.5 w-full bg-lnk/10" />
             </div>

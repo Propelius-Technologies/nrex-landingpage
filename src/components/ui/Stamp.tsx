@@ -37,7 +37,7 @@ export function Stamp({
     >
       <div className="stamp-ink rounded-lg border-[3px] border-current p-[3px]">
         <div className="rounded-[5px] border border-current px-3 py-1.5 text-center">
-          <div className="font-label text-[clamp(1.5rem,3vw,2.25rem)] leading-none">{children}</div>
+          <div className="font-label text-[clamp(1.25rem,2.4vw,1.75rem)] uppercase leading-none tracking-[-0.02em]">{children}</div>
           {sub && <div className="field mt-1 text-[10px]">{sub}</div>}
         </div>
       </div>

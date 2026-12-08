@@ -48,7 +48,7 @@ function PostcodeField({
         maxLength={8}
         aria-invalid={invalid}
         aria-describedby={invalid ? `${id}-err` : undefined}
-        className="font-label w-full bg-transparent text-[clamp(2rem,3.4vw,2.75rem)] text-lnk outline-none placeholder:text-lnk/20 focus:placeholder:text-lnk/10"
+        className="font-label w-full bg-transparent text-[clamp(1.75rem,2.8vw,2.25rem)] text-lnk outline-none placeholder:text-lnk/20 focus:placeholder:text-lnk/10"
       />
       <div className={`h-0.5 w-full origin-left transition-colors ${invalid ? "bg-danger" : "bg-lnk/10"}`} />
       {invalid && (
@@ -123,7 +123,7 @@ export function QuoteForm() {
             </button>
           ))}
         </div>
-        <div className="font-label flex h-10 min-w-14 items-center justify-center rounded-[4px] bg-lnk px-2 text-[24px] text-white">
+        <div className="font-label flex h-10 min-w-14 items-center justify-center rounded-[4px] bg-lnk px-2 text-[18px] tracking-[-0.02em] text-white">
           {tab === "track" ? "TRK" : codes[service]}
         </div>
       </div>
@@ -229,7 +229,7 @@ export function QuoteForm() {
                   } ${on ? "bg-brand text-white" : "hover:bg-paper-2"}`}
                 >
                   <span className={`field ${on ? "text-white/75" : "text-lnk-2"}`}>{services[id].name}</span>
-                  <span className="font-label mt-1.5 text-[clamp(1.6rem,3vw,2.25rem)]">
+                  <span className="font-label mt-1.5 text-[clamp(1.35rem,2.4vw,1.9rem)]">
                     <Rolling text={p === null ? "Call" : formatPrice(incVat(p))} />
                   </span>
                   <span className={`mt-1 text-[12px] leading-tight ${on ? "text-white/80" : "text-lnk-2"}`}>{services[id].eta}</span>

@@ -33,13 +33,13 @@ export function Business() {
   const tierLabel = tier.max === Infinity ? `${tier.min}+` : `${tier.min}-${tier.max}`;
 
   return (
-    <section id="business" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-24 md:py-32">
+    <section id="business" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
       <SectionHead
         lines={["Bulk rates", "from parcel five"]}
         aside="No contract and no minimum spend. The more you send in one batch, the less each parcel costs."
       />
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-12">
+      <div className="mt-8 grid gap-5 lg:grid-cols-12">
         {/* Manifest */}
         <div className="overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-lnk px-6 py-3 md:px-8">
@@ -67,7 +67,7 @@ export function Business() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <div className="field text-lnk-2">Parcels in this batch</div>
-                <div className="font-label mt-2 text-[clamp(5rem,12vw,9rem)] tabular-nums">{parcels.toLocaleString("en-GB")}</div>
+                <div className="font-label mt-2 text-[clamp(4rem,9vw,7rem)] tabular-nums">{parcels.toLocaleString("en-GB")}</div>
               </div>
               <div className="pb-3 text-right">
                 <div className="field text-lnk-2">Rate band</div>
@@ -108,7 +108,7 @@ export function Business() {
               </div>
               <div className="flex items-baseline justify-between border-y-[3px] border-double border-lnk py-4">
                 <dt className="font-sans text-[15px] font-semibold">You save vs £{STANDARD_RATE.toFixed(2)} each</dt>
-                <dd className="font-label text-[clamp(2.5rem,5vw,3.75rem)] text-brand">
+                <dd className="font-label text-[clamp(2.25rem,4vw,3.25rem)] text-brand">
                   <Rolling text={money(saving)} />
                 </dd>
               </div>

@@ -31,7 +31,7 @@ v2 removed the AI tells but ended up plain. v3 gives the page one idea that only
   - The tracking label gets stamped DELIVERED.
   - "Can I send it?" stamps ACCEPTED, CONDITIONS or REFUSED.
   - The bulk calculator prints as a dispatch manifest with a double-ruled saving.
-- **Type:** Bricolage Grotesque condensed (wdth 75) in capitals for label lettering, Geist Mono for field names and tracking numbers, and Geist for sentences.
+- **Type:** one family. Geist bold with tight tracking for headings and prices, Geist Mono for field names and tracking numbers, and Geist for sentences. Capitals only on stamps and tape, where real labels print them.
 - **Rules kept from v2:**
   - NREX green is the only accent. Red appears only on a REFUSED stamp and on form errors.
   - One radius system: 10px die-cut labels and photos, 6px controls.

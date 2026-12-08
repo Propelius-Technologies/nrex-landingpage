@@ -46,7 +46,7 @@ export function Stats() {
             <dt className="field text-lnk-2">
               {String(i + 1).padStart(2, "0")}&nbsp;&nbsp;{s.label}
             </dt>
-            <dd className="font-label text-[clamp(3rem,6vw,5rem)]">
+            <dd className="font-label text-[clamp(2.5rem,4.6vw,4rem)]">
               {s.value !== undefined ? <Count to={s.value} suffix={s.suffix} /> : s.display}
             </dd>
           </div>

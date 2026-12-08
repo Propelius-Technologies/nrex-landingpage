@@ -110,7 +110,7 @@ export function Nav() {
             <div className="px-5 py-4">
               <ModeSwitch className="mb-3 w-max md:hidden" />
               {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-label block py-2 text-[40px] text-ink">
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-label block py-2 text-[34px] text-ink">
                   {l.label}
                 </a>
               ))}

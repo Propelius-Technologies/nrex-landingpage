@@ -19,13 +19,13 @@ export function Prices() {
   const show = (n: number | null) => (n === null ? "Call" : formatPrice(vat ? incVat(n) : n));
 
   return (
-    <section id="prices" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-24 md:py-32">
+    <section id="prices" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
       <SectionHead
         lines={["One price.", "Set by weight."]}
         aside="No surcharges for postcode or size band. Drag the scale to your parcel's weight and the price you see is the price you pay."
       />
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.15fr]">
+      <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_1.15fr]">
         {/* Scale */}
         <div className="flex flex-col overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label">
           <div className="flex items-center justify-between border-b-2 border-lnk px-6 py-3">
@@ -56,8 +56,8 @@ export function Prices() {
                 <span className="field text-white/55">Weight</span>
                 <span className="field text-white/55">{band.label}</span>
               </div>
-              <div className="font-label mt-2 text-[clamp(4rem,9vw,7rem)] text-[#5fd08f]">
-                <Rolling text={band.short.toUpperCase()} />
+              <div className="font-label mt-2 text-[clamp(3rem,6.5vw,5.5rem)] text-[#5fd08f]">
+                <Rolling text={band.short} />
               </div>
             </div>
 
@@ -114,7 +114,7 @@ export function Prices() {
                 >
                   <div className="flex min-w-0 items-center gap-4 py-5 pl-6 pr-3 md:gap-5 md:px-8">
                     <span
-                      className={`font-label hidden h-14 w-16 shrink-0 sm:flex items-center justify-center rounded-[4px] text-[28px] ${
+                      className={`font-label hidden h-14 w-16 shrink-0 sm:flex items-center justify-center rounded-[4px] text-[20px] tracking-[-0.02em] ${
                         hot ? "bg-white text-brand" : "bg-lnk text-white"
                       }`}
                     >
@@ -127,7 +127,7 @@ export function Prices() {
                   </div>
                   <div className="flex items-center gap-0">
                     <div className={`perf-y h-[70%] ${hot ? "opacity-60 [--lnk-line:rgba(255,255,255,.5)]" : ""}`} />
-                    <div className="font-label pl-4 pr-6 text-right text-[clamp(2.25rem,4.6vw,3.75rem)] md:px-8">
+                    <div className="font-label pl-4 pr-6 text-right text-[clamp(1.9rem,3.6vw,3rem)] md:px-8">
                       <Rolling text={show(p)} />
                     </div>
                   </div>

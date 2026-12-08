@@ -43,13 +43,13 @@ export function WaysToSend() {
   const w = ways[active];
 
   return (
-    <section id="ways" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-24 md:py-32">
+    <section id="ways" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
       <SectionHead
         lines={["Three ways", "to hand it over"]}
         aside="Pick whatever fits your day. Every option gets the same price and the same tracking."
       />
 
-      <div role="tablist" aria-label="Ways to send" className="mt-12 grid grid-cols-3 gap-2 sm:gap-4">
+      <div role="tablist" aria-label="Ways to send" className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
         {ways.map((o, i) => {
           const on = i === active;
           return (
@@ -71,7 +71,7 @@ export function WaysToSend() {
                 }`}
               />
               <o.icon size={26} weight={on ? "fill" : "regular"} className={`hidden shrink-0 sm:block ${on ? "text-[#5fd08f]" : ""}`} />
-              <span className="font-label truncate text-[clamp(1.05rem,3vw,2.5rem)]">{o.name}</span>
+              <span className="font-label truncate text-[clamp(0.95rem,2vw,1.6rem)]">{o.name}</span>
             </button>
           );
         })}

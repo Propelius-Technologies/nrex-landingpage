@@ -128,13 +128,13 @@ export function Coverage() {
   const [hover, setHover] = useState<string | null>(null);
 
   return (
-    <section id="coverage" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-24 md:py-32">
+    <section id="coverage" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
       <SectionHead
         lines={["Same price", "to any UK address"]}
         aside="City centres and rural postcodes alike, across England, Scotland, Wales and Northern Ireland. Pick a city for local drop-off and collection options."
       />
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-12">
+      <div className="mt-8 grid gap-5 lg:grid-cols-12">
         <div className="overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label lg:col-span-5">
           <div className="flex items-center justify-between border-b-2 border-lnk px-6 py-3">
             <span className="field text-lnk-2">Delivery zone</span>

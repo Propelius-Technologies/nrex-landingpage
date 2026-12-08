@@ -7,13 +7,13 @@ import { Tape } from "@/components/ui/Tape";
 /** The box gets sealed: a green block crossed with tape, holding one last label. */
 export function ClosingCta() {
   return (
-    <section className="relative overflow-hidden bg-brand py-24 text-white md:py-32">
+    <section className="relative overflow-hidden bg-brand py-16 text-white md:py-24">
       <Tape deep className="absolute -left-10 top-10 h-12 w-[130%] -rotate-[4deg] opacity-90" repeat={30} />
       <Tape deep className="absolute -left-10 bottom-12 h-12 w-[130%] rotate-[3deg] opacity-90" repeat={30} />
 
       <div className="relative mx-auto grid max-w-[1360px] items-center gap-10 px-5 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 className="font-label text-[clamp(3.5rem,9vw,8rem)]">
+          <h2 className="font-label text-[clamp(2.75rem,6vw,5.5rem)]">
             <span className="block">Your label</span>
             <span className="block">is ready</span>
             <span className="block text-white/60">when you are</span>

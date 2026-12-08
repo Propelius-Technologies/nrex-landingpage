@@ -17,7 +17,7 @@ export function RouteStrip() {
       <div className="tape absolute left-[-5%] top-1/2 flex h-14 w-[110%] -translate-y-1/2 -rotate-[2deg] items-center overflow-hidden">
         <div className="animate-marquee flex w-max items-center gap-10 whitespace-nowrap pl-10">
           {items.map(([a, b], i) => (
-            <span key={i} className="font-label flex items-center gap-4 text-[24px] text-white">
+            <span key={i} className="font-label flex items-center gap-4 text-[20px] text-white">
               {a}
               <ArrowRight size={20} weight="bold" className="text-white/70" />
               {b}
