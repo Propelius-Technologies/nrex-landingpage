@@ -12,7 +12,7 @@ export function Faq() {
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <h2 className="font-label text-[clamp(2.5rem,5.2vw,4.75rem)] text-ink">
+            <h2 className="font-label text-[clamp(1.875rem,3.3vw,3rem)] text-ink">
               <span className="block">Still got</span>
               <span className="block">questions?</span>
             </h2>

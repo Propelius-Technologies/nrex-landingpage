@@ -13,7 +13,7 @@ export function ClosingCta() {
 
       <div className="relative mx-auto grid max-w-[1360px] items-center gap-10 px-5 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 className="font-label text-[clamp(2.75rem,6vw,5.5rem)]">
+          <h2 className="font-label text-[clamp(2.25rem,4.2vw,3.75rem)]">
             <span className="block">Your label</span>
             <span className="block">is ready</span>
             <span className="block text-white/60">when you are</span>

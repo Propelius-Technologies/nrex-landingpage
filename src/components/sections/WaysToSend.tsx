@@ -59,19 +59,19 @@ export function WaysToSend() {
               aria-selected={on}
               aria-controls={`way-${o.id}`}
               onClick={() => setActive(i)}
-              className={`group relative flex items-center gap-3 rounded-[10px] py-4 pl-8 pr-2 text-left sm:pr-4 transition-[background-color,transform] duration-300 sm:pl-12 ${
+              className={`group relative flex items-center justify-center gap-3 rounded-[10px] px-2 py-4 text-center transition-[background-color,transform] duration-300 sm:justify-start sm:pl-12 sm:pr-4 sm:text-left ${
                 on ? "-translate-y-1 bg-carbon text-white shadow-label dark:ring-1 dark:ring-white/20" : "bg-paper text-lnk shadow-label hover:-translate-y-0.5"
               }`}
             >
               {/* Tag eyelet */}
               <span
                 aria-hidden
-                className={`absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full ring-2 sm:left-4 ${
+                className={`absolute left-4 top-1/2 hidden h-3.5 w-3.5 -translate-y-1/2 rounded-full ring-2 sm:block ${
                   on ? "bg-bg ring-white/40" : "bg-bg ring-lnk/25"
                 }`}
               />
               <o.icon size={26} weight={on ? "fill" : "regular"} className={`hidden shrink-0 sm:block ${on ? "text-[#5fd08f]" : ""}`} />
-              <span className="font-label truncate text-[clamp(0.95rem,2vw,1.6rem)]">{o.name}</span>
+              <span className="font-label truncate text-[14px] tracking-[-0.03em] sm:text-[clamp(0.95rem,2vw,1.6rem)] sm:tracking-[-0.045em]">{o.name}</span>
             </button>
           );
         })}

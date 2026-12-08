@@ -41,7 +41,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease }}
-              className="font-label text-[clamp(2.6rem,4.8vw,4.75rem)] text-ink"
+              className="font-label text-[clamp(2.25rem,4.2vw,3.75rem)] text-ink"
             >
               {c.lines.map((l) => (
                 <span key={l} className="block">
