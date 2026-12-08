@@ -4,26 +4,25 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "ink" | "paper";
+  variant?: "primary" | "quiet";
   className?: string;
   arrow?: boolean;
 };
 
 const styles = {
-  primary: "bg-brand text-white hover:bg-brand-deep",
-  ink: "bg-carbon text-white hover:bg-brand-deep",
-  paper: "bg-paper text-lnk ring-1 ring-inset ring-lnk/80 hover:bg-white",
+  primary: "bg-accent text-white hover:bg-accent-hover",
+  quiet: "text-ink ring-1 ring-inset ring-line hover:bg-surface",
 };
 
-/** Rectangular button, 6px corners like the rest of the controls. */
-export function Button({ href, children, variant = "primary", className = "", arrow = true }: Props) {
+/** Pill button. Primary is the one green action; quiet is everything else. */
+export function Button({ href, children, variant = "primary", className = "", arrow = false }: Props) {
   return (
     <a
       href={href}
-      className={`group inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-md px-6 text-[15px] font-semibold transition-[background-color,transform] duration-200 active:translate-y-px ${styles[variant]} ${className}`}
+      className={`inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-medium transition-colors duration-200 ${styles[variant]} ${className}`}
     >
       {children}
-      {arrow && <ArrowRight size={16} weight="bold" className="transition-transform duration-300 group-hover:translate-x-0.5" />}
+      {arrow && <ArrowRight size={15} />}
     </a>
   );
 }

@@ -41,14 +41,6 @@ export const bulkTiers = [
   { min: 250, max: Infinity, shop: 1.85, door: 2.15 },
 ];
 
-/** `value` animates as a count-up; `display` replaces it when the stat isn't a number. */
-export const stats: { value?: number; suffix?: string; display?: string; label: string }[] = [
-  { value: 200, suffix: "+", label: "Countries & territories" },
-  { value: 2800, suffix: "+", label: "Locker drop-off points" },
-  { display: "Free", label: "Live tracking on every parcel" },
-  { display: "1-3h", label: "Support reply time" },
-];
-
 export const included = [
   { title: "Live tracking", body: "Every scan, from drop-off to doorstep, for you and your recipient." },
   { title: "1-hour delivery slot", body: "Recipients get a one-hour window on the day, so someone is in." },
@@ -63,7 +55,7 @@ export const included = [
 /**
  * Location pages on nrex.uk. `slug: null` = the live page 404s (Leeds and Edinburgh,
  * checked Dec 2026), so those cities link to the locations index instead.
- * lat/lng plot the coverage map.
+ * lat/lng are kept for a future map.
  */
 export const cities: { name: string; slug: string | null; lat: number; lng: number }[] = [
   { name: "London", slug: "courier-service-london", lat: 51.507, lng: -0.128 },
@@ -94,6 +86,10 @@ export const faqs = [
     a: "Up to 30kg per parcel for standard and next day services. Same day and bulk handle parcels up to 15kg, with a maximum length of 120cm and a combined length and girth of 245cm.",
   },
   {
+    q: "Is there anything I can't send?",
+    a: "Flammable liquids (including most perfumes), aerosols, loose lithium batteries, cash and live animals aren't accepted. Phones and laptops are fine with the battery inside the device. The full list is on our prohibited items page.",
+  },
+  {
     q: "Is my parcel covered if it's lost or damaged?",
     a: "Yes. Complimentary parcel cover is included on every booking, and you can raise a claim with our support team from your account.",
   },
@@ -110,41 +106,6 @@ export const faqs = [
     a: "Our team replies within 1-3 business hours by email at support@nrex.uk or by phone on 0330 133 9817. Logged-in customers can raise a tracked ticket from their profile.",
   },
 ];
-
-/**
- * "Can I send it?" quick checker. A starter list based on common UK courier
- * rules; the full, authoritative list lives at nrex.uk/prohibited-items.
- */
-export type Verdict = "yes" | "restricted" | "no";
-export const sendables: { item: string; verdict: Verdict; note: string }[] = [
-  { item: "Clothes", verdict: "yes", note: "Fold into a bag or box and you're good to go." },
-  { item: "Books", verdict: "yes", note: "Pack flat so corners don't crush." },
-  { item: "Shoes", verdict: "yes", note: "Box them, don't rely on the shoe box alone." },
-  { item: "Ceramics & glass", verdict: "restricted", note: "Allowed, but wrap well. Fragile items may have limited cover." },
-  { item: "Phone or laptop", verdict: "restricted", note: "Allowed with the lithium battery inside the device. Loose batteries aren't." },
-  { item: "Loose lithium batteries", verdict: "no", note: "Not accepted on our network." },
-  { item: "Perfume", verdict: "no", note: "Flammable liquids, including most perfumes, aren't accepted." },
-  { item: "Aerosols", verdict: "no", note: "Pressurised cans aren't accepted." },
-  { item: "Cash", verdict: "no", note: "Money and negotiable items can't be sent." },
-  { item: "Food (sealed, non-perishable)", verdict: "restricted", note: "Sealed, non-perishable food is usually fine within the UK." },
-  { item: "Live animals", verdict: "no", note: "We can't carry living creatures." },
-  { item: "Artwork & prints", verdict: "restricted", note: "Allowed. High-value items may need extra cover." },
-  { item: "Car parts", verdict: "restricted", note: "Clean, dry parts are fine. Anything with fuel or oil isn't." },
-  { item: "Jewellery", verdict: "restricted", note: "Allowed, but cover limits apply to high-value items." },
-];
-
-export const routes = [
-  ["Manchester", "Bristol"],
-  ["Leeds", "London"],
-  ["Glasgow", "Birmingham"],
-  ["Cambridge", "York"],
-  ["Liverpool", "Edinburgh"],
-  ["Nottingham", "Brighton"],
-  ["Belfast", "London"],
-  ["Sheffield", "Cardiff"],
-  ["Leicester", "Newcastle"],
-  ["Bradford", "Southampton"],
-] as const;
 
 export const contact = {
   email: "support@nrex.uk",
