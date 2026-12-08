@@ -2,18 +2,16 @@
  * Typographic stand-in for the NREX wordmark until the official SVG is
  * supplied (drop it in /public and swap this component).
  */
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", tone = "ink" }: { className?: string; tone?: "ink" | "white" | "label" }) {
+  const main = tone === "white" ? "text-white" : tone === "label" ? "text-lnk" : "text-ink";
+  const x = tone === "white" ? "text-white/60" : "text-brand";
+  const sub = tone === "white" ? "text-white/60" : tone === "label" ? "text-lnk-2" : "text-ink-3";
   return (
-    <span className={`inline-flex items-center gap-3 leading-none ${className}`}>
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-signal-500 text-ink-950" aria-hidden>
-        <span className="font-wide text-[19px] font-extrabold">X</span>
+    <span className={`inline-flex flex-col leading-none ${className}`}>
+      <span className={`font-display text-[24px] font-extrabold tracking-[-0.05em] ${main}`}>
+        NRE<span className={x}>X</span>
       </span>
-      <span className="font-wide text-[16px] font-extrabold tracking-[-0.01em] text-steel-50">
-        NRE<span className="text-signal-400">X</span>
-        <span className="ml-2 hidden font-sans text-[11px] font-medium tracking-[0.18em] text-steel-400 sm:inline">
-          WE DELIVER TRUST
-        </span>
-      </span>
+      <span className={`mt-0.5 text-[9px] font-medium ${sub}`}>We deliver trust</span>
     </span>
   );
 }

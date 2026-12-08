@@ -1,20 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ModeProvider } from "@/lib/mode";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  axes: ["wdth"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Send a Parcel from £2.53 | Tracked UK Courier | NREX",
@@ -23,14 +21,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070a09",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f5f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f0d" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${archivo.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en-GB" className={`${bricolage.variable} ${geist.variable} ${geistMono.variable} antialiased`}>
       <body className="min-h-[100dvh] overflow-x-clip">
-        <SmoothScroll>{children}</SmoothScroll>
+        <ModeProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </ModeProvider>
       </body>
     </html>
   );

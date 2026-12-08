@@ -4,56 +4,53 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "@phosphor-icons/react";
 import { faqs, contact } from "@/content/nrex";
-import { Reveal } from "@/components/ui/Reveal";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="help" className="relative scroll-mt-24 py-28 sm:py-40" aria-labelledby="faq-title">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-        <Reveal className="lg:col-span-4">
-          <h2
-            id="faq-title"
-            className="font-wide max-w-[12ch] text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-steel-50 sm:text-6xl"
-          >
-            Questions, answered.
-          </h2>
-          <p className="mt-6 max-w-[36ch] text-lg leading-relaxed text-steel-400">
-            Real people reply within {contact.replyTime}.
-          </p>
-          <div className="mt-8 flex flex-col gap-2 text-[15px]">
-            <a href={`mailto:${contact.email}`} className="text-steel-100 transition-colors hover:text-signal-300">
-              {contact.email}
-            </a>
-            <a href={contact.phoneHref} className="font-mono text-steel-100 transition-colors hover:text-signal-300">
-              {contact.phone}
-            </a>
+    <section id="faq" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="font-label text-[clamp(1.875rem,3.3vw,3rem)] text-ink">
+              <span className="block">Still got</span>
+              <span className="block">questions?</span>
+            </h2>
+            <div className="mt-8 max-w-[380px] overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label">
+              <div className="border-b-2 border-lnk px-5 py-2.5">
+                <span className="field text-lnk-2">Support desk</span>
+              </div>
+              <div className="space-y-3 px-5 py-4">
+                <a href={`mailto:${contact.email}`} className="block font-mono text-[16px] font-semibold hover:text-brand">
+                  {contact.email}
+                </a>
+                <a href={contact.phoneHref} className="block font-mono text-[16px] font-semibold hover:text-brand">
+                  {contact.phone}
+                </a>
+                <p className="text-[14px] text-lnk-2">Real people reply within {contact.replyTime}.</p>
+              </div>
+            </div>
           </div>
-        </Reveal>
+        </div>
 
-        <div className="lg:col-span-7 lg:col-start-6">
+        <div className="border-t-2 border-ink lg:col-span-7">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="border-b border-steel-200/[0.08] first:border-t">
+              <div key={f.q} className="border-b border-line-strong">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="group flex w-full items-center justify-between gap-6 py-6 text-left"
+                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-5 py-6 text-left"
                 >
+                  <span className="font-mono text-[13px] text-ink-3">Q{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[19px] font-semibold text-ink transition-colors group-hover:text-accent-text">{f.q}</span>
                   <span
-                    className={`font-semiwide text-lg font-bold tracking-[-0.015em] transition-colors duration-500 sm:text-xl ${
-                      isOpen ? "text-steel-50" : "text-steel-300 group-hover:text-steel-50"
+                    className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${
+                      isOpen ? "bg-carbon text-white" : "bg-bg-2 text-ink"
                     }`}
                   >
-                    {f.q}
-                  </span>
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1 ring-inset transition-[transform,background-color] duration-500 ease-[var(--ease-heavy)] ${
-                      isOpen ? "rotate-45 bg-signal-500 text-ink-950 ring-signal-400" : "text-steel-300 ring-steel-200/15"
-                    }`}
-                  >
-                    <Plus size={14} weight="bold" />
+                    <Plus size={16} weight="bold" className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />
                   </span>
                 </button>
                 <AnimatePresence initial={false}>
@@ -62,10 +59,10 @@ export function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[62ch] pb-7 text-[16px] leading-relaxed text-steel-400">{f.a}</p>
+                      <p className="max-w-[60ch] pb-7 pl-[calc(13px*3+20px)] text-[16px] leading-relaxed text-ink-2">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

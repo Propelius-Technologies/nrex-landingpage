@@ -1,13 +1,16 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ArrowsLeftRight, ArrowUpRight, CaretDown } from "@phosphor-icons/react";
+import { motion } from "motion/react";
+import { ArrowRight, ArrowsDownUp, ArrowsLeftRight } from "@phosphor-icons/react";
 import { contact, formatPrice, incVat, services, site, weightBands, type ServiceId } from "@/content/nrex";
+import { Barcode } from "@/components/ui/Barcode";
+import { Rolling } from "@/components/ui/Rolling";
+import { Logo } from "@/components/ui/Logo";
 
 const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
-
-const field =
-  "h-[52px] w-full rounded-2xl bg-white/[0.03] px-4 font-mono text-[16px] text-steel-50 ring-1 ring-inset ring-steel-200/10 outline-none transition-shadow placeholder:text-steel-600 focus:ring-2 focus:ring-signal-500";
+type Tab = "send" | "track" | "return";
+const codes: Record<ServiceId, string> = { standard: "STD", nextDay: "NXT", sameDay: "SDY" };
 
 function PostcodeField({
   label,
@@ -29,8 +32,8 @@ function PostcodeField({
   const bad = !POSTCODE.test(value.trim());
   const invalid = (touched && value.trim() !== "" && bad) || (showError && bad);
   return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="mb-2 block text-sm text-steel-400">
+    <div className="flex min-w-0 flex-col gap-1 px-5 py-4 sm:px-6">
+      <label htmlFor={id} className="field text-lnk-2">
         {label}
       </label>
       <input
@@ -45,10 +48,11 @@ function PostcodeField({
         maxLength={8}
         aria-invalid={invalid}
         aria-describedby={invalid ? `${id}-err` : undefined}
-        className={`${field} ${invalid ? "ring-danger/70" : ""}`}
+        className="font-label w-full bg-transparent text-[clamp(1.75rem,2.8vw,2.25rem)] text-lnk outline-none placeholder:text-lnk/20 focus:placeholder:text-lnk/10"
       />
+      <div className={`h-0.5 w-full origin-left transition-colors ${invalid ? "bg-danger" : "bg-lnk/10"}`} />
       {invalid && (
-        <p id={`${id}-err`} className="mt-2 text-[13px] text-danger">
+        <p id={`${id}-err`} className="pt-1 text-[13px] font-medium text-danger">
           Enter a full UK postcode, like {placeholder}.
         </p>
       )}
@@ -56,20 +60,32 @@ function PostcodeField({
   );
 }
 
-/** Get-a-price form: two postcodes, a weight and a service. */
+/**
+ * The quote form, printed as a shipping label. Every field the visitor fills
+ * in is a field on the label, and the barcode reprints as they type.
+ */
 export function QuoteForm() {
+  const [tab, setTab] = useState<Tab>("send");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [weight, setWeight] = useState(weightBands[0].id);
   const [service, setService] = useState<ServiceId>("nextDay");
   const [showErrors, setShowErrors] = useState(false);
+  const [tracking, setTracking] = useState("");
   const fromRef = useRef<HTMLInputElement>(null);
   const toRef = useRef<HTMLInputElement>(null);
-  const weightId = useId();
+  const trackId = useId();
 
   const band = weightBands.find((b) => b.id === weight)!;
   const price = band.prices[service];
   const ready = POSTCODE.test(from.trim()) && POSTCODE.test(to.trim());
+  const ref = `${from || "FROM"}${to || "TO"}${weight}${service}`;
+
+  const tabs: { id: Tab; label: string }[] = [
+    { id: "send", label: "Send" },
+    { id: "track", label: "Track" },
+    { id: "return", label: "Return" },
+  ];
 
   const book = (e: React.MouseEvent) => {
     if (price === null || ready) return;
@@ -79,16 +95,85 @@ export function QuoteForm() {
   };
 
   return (
-    <div className="bezel" data-pkg="quote">
-      <div className="bezel-core relative overflow-hidden p-6 sm:p-8">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_70%_at_100%_0%,rgba(34,179,94,0.12),transparent_60%)]"
-        />
-        <div className="relative">
-          <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-            <PostcodeField label="From" value={from} onChange={setFrom} placeholder="BD6 3AH" showError={showErrors} inputRef={fromRef} />
-            <PostcodeField label="To" value={to} onChange={setTo} placeholder="LS1 4AP" showError={showErrors} inputRef={toRef} />
+    <div id="quote" className="relative scroll-mt-24 overflow-hidden rounded-[10px] bg-paper text-lnk shadow-label">
+      {/* Header strip */}
+      <div className="flex items-center justify-between gap-3 border-b-2 border-lnk px-5 py-3 sm:px-6">
+        <span className="hidden sm:block">
+          <Logo tone="label" />
+        </span>
+        <div role="tablist" aria-label="What do you want to do?" className="flex gap-1 rounded-md bg-paper-2 p-1">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`relative rounded-[4px] px-3.5 py-1.5 text-[14px] font-semibold transition-colors ${
+                tab === t.id ? "text-white" : "text-lnk-2 hover:text-lnk"
+              }`}
+            >
+              {tab === t.id && (
+                <motion.span
+                  layoutId="quote-tab"
+                  className="absolute inset-0 rounded-[4px] bg-lnk"
+                  transition={{ type: "spring", stiffness: 480, damping: 36 }}
+                />
+              )}
+              <span className="relative">{t.label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="font-label flex h-10 min-w-14 items-center justify-center rounded-[4px] bg-lnk px-2 text-[18px] tracking-[-0.02em] text-white">
+          {tab === "track" ? "TRK" : codes[service]}
+        </div>
+      </div>
+
+      {tab === "track" ? (
+        <form action={site} className="flex flex-col gap-4 px-5 py-6 sm:px-6">
+          <div className="flex flex-col gap-1">
+            <label htmlFor={trackId} className="field text-lnk-2">
+              Tracking number
+            </label>
+            <input
+              id={trackId}
+              value={tracking}
+              onChange={(e) => setTracking(e.target.value.toUpperCase())}
+              placeholder="NRX 0000 0000 GB"
+              size={1}
+              className="w-full bg-transparent py-1 font-mono text-[clamp(1.4rem,3vw,2rem)] font-medium text-lnk outline-none placeholder:text-lnk/20"
+            />
+            <div className="h-0.5 w-full bg-lnk/10" />
+          </div>
+          <p className="text-[14px] text-lnk-2">It&apos;s in your booking email. Share the tracking link with your recipient.</p>
+          <button
+            type="submit"
+            className="inline-flex h-14 items-center justify-center gap-2.5 rounded-md bg-brand text-[16px] font-semibold text-white transition-colors hover:bg-brand-deep"
+          >
+            Track parcel <ArrowRight size={16} weight="bold" />
+          </button>
+        </form>
+      ) : (
+        <>
+          {/* Addresses */}
+          <div className="relative grid grid-cols-1 border-b-2 border-lnk sm:grid-cols-2">
+            <PostcodeField
+              label={tab === "return" ? "Collect from" : "From"}
+              value={from}
+              onChange={setFrom}
+              placeholder="BD6 3AH"
+              showError={showErrors}
+              inputRef={fromRef}
+            />
+            <div className="border-t border-lnk/15 sm:border-l sm:border-t-0">
+              <PostcodeField
+                label={tab === "return" ? "Send back to" : "To"}
+                value={to}
+                onChange={setTo}
+                placeholder="LS1 4AP"
+                showError={showErrors}
+                inputRef={toRef}
+              />
+            </div>
             <button
               type="button"
               aria-label="Swap postcodes"
@@ -96,83 +181,86 @@ export function QuoteForm() {
                 setFrom(to);
                 setTo(from);
               }}
-              className="absolute left-1/2 top-[42px] hidden h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full bg-ink-800 text-steel-300 ring-1 ring-inset ring-steel-200/15 transition-[color,transform] duration-500 ease-[var(--ease-heavy)] hover:rotate-180 hover:text-steel-50 sm:flex"
+              className="absolute right-5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md bg-paper text-lnk ring-1 ring-lnk/20 transition-colors hover:bg-lnk hover:text-white sm:left-1/2 sm:right-auto sm:-translate-x-1/2"
             >
-              <ArrowsLeftRight size={15} />
+              <ArrowsLeftRight size={16} weight="bold" className="hidden sm:block" />
+              <ArrowsDownUp size={16} weight="bold" className="sm:hidden" />
             </button>
           </div>
 
-          <div className="mt-4">
-            <label htmlFor={weightId} className="mb-2 block text-sm text-steel-400">
-              Weight
-            </label>
-            <div className="relative">
-              <select
-                id={weightId}
-                value={weight}
-                onChange={(e) => setWeight(e.target.value)}
-                className={`${field} appearance-none pr-10 font-sans`}
-              >
-                {weightBands.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.short.replace("-", " to ")}, {b.label.toLowerCase()}
-                  </option>
-                ))}
-              </select>
-              <CaretDown size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-steel-400" />
+          {/* Weight */}
+          <div className="border-b-2 border-lnk px-5 py-4 sm:px-6">
+            <div className="flex items-baseline justify-between">
+              <span id="weight-label" className="field text-lnk-2">
+                Weight
+              </span>
+              <span className="text-[13px] text-lnk-2">{band.label}</span>
+            </div>
+            <div role="radiogroup" aria-labelledby="weight-label" className="mt-2.5 flex flex-wrap gap-1.5">
+              {weightBands.map((b) => (
+                <button
+                  key={b.id}
+                  role="radio"
+                  aria-checked={b.id === weight}
+                  onClick={() => setWeight(b.id)}
+                  className={`h-9 rounded-md px-2.5 font-mono text-[13px] font-medium transition-colors ${
+                    b.id === weight ? "bg-lnk text-white" : "bg-paper-2 text-lnk-2 hover:text-lnk"
+                  }`}
+                >
+                  {b.short}
+                </button>
+              ))}
             </div>
           </div>
 
-          <fieldset className="mt-6">
-            <legend className="mb-2 text-sm text-steel-400">Service</legend>
-            <div className="grid gap-2">
-              {(Object.keys(services) as ServiceId[]).map((id) => {
-                const p = band.prices[id];
-                const on = id === service;
-                return (
-                  <label
-                    key={id}
-                    className={`flex cursor-pointer items-center gap-4 rounded-2xl px-4 py-3.5 ring-1 ring-inset transition-[background-color,box-shadow] duration-500 ease-[var(--ease-heavy)] ${
-                      on ? "bg-signal-500/[0.09] ring-signal-500/50" : "bg-white/[0.02] ring-steel-200/[0.08] hover:bg-white/[0.05]"
-                    }`}
-                  >
-                    <input type="radio" name="service" value={id} checked={on} onChange={() => setService(id)} className="sr-only" />
-                    <span
-                      aria-hidden
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-1 ring-inset transition-colors ${
-                        on ? "bg-signal-500 ring-signal-400" : "ring-steel-500"
-                      }`}
-                    >
-                      {on && <span className="h-1.5 w-1.5 rounded-full bg-ink-950" />}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold leading-tight text-steel-50">{services[id].name}</span>
-                      <span className="block text-[13px] leading-snug text-steel-400">{services[id].eta}</span>
-                    </span>
-                    <span className="font-semiwide text-lg font-bold tracking-[-0.02em] text-steel-50">
-                      {p === null ? <span className="text-[15px] font-medium text-steel-400">Call us</span> : formatPrice(incVat(p))}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
+          {/* Service */}
+          <div role="radiogroup" aria-label="Service" className="grid grid-cols-3 border-b-2 border-lnk">
+            {(Object.keys(services) as ServiceId[]).map((id, i) => {
+              const p = band.prices[id];
+              const on = id === service;
+              return (
+                <button
+                  key={id}
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => setService(id)}
+                  className={`relative flex flex-col items-start px-3 py-3.5 text-left transition-colors sm:px-5 ${
+                    i > 0 ? "border-l border-lnk/15" : ""
+                  } ${on ? "bg-brand text-white" : "hover:bg-paper-2"}`}
+                >
+                  <span className={`field ${on ? "text-white/75" : "text-lnk-2"}`}>{services[id].name}</span>
+                  <span className="font-label mt-1.5 text-[clamp(1.25rem,1.9vw,1.6rem)]">
+                    <Rolling text={p === null ? "Call" : formatPrice(incVat(p))} />
+                  </span>
+                  <span className={`mt-1 text-[12px] leading-tight ${on ? "text-white/80" : "text-lnk-2"}`}>{services[id].eta}</span>
+                </button>
+              );
+            })}
+          </div>
 
-          <a
-            href={price === null ? contact.phoneHref : site}
-            onClick={book}
-            className="group mt-6 flex h-14 items-center justify-between rounded-full bg-signal-500 py-2 pl-6 pr-2 text-[15px] font-semibold text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-12px_rgba(34,179,94,0.5)] transition-[transform,background-color] duration-500 ease-[var(--ease-heavy)] hover:bg-signal-400 active:scale-[0.99]"
-          >
-            <span>
-              {price === null ? `Call to book ${services[service].name}` : `Book ${services[service].name} for ${formatPrice(incVat(price))}`}
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-950/90 text-signal-300 transition-transform duration-500 ease-[var(--ease-heavy)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
-              <ArrowUpRight size={16} weight="bold" />
-            </span>
-          </a>
-          <p className="mt-4 text-center text-[13px] text-steel-500">Prices include VAT. Tracking and parcel cover included.</p>
-        </div>
-      </div>
+          {/* Footer: barcode + book */}
+          <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-center gap-3">
+              <Barcode value={ref} className="h-11 w-36 text-lnk" />
+              <div className="font-mono text-[11px] leading-snug text-lnk-2">
+                Prices inc. VAT
+                <br />
+                Tracking included
+              </div>
+            </div>
+            <a
+              href={price === null ? contact.phoneHref : site}
+              onClick={book}
+              className="inline-flex h-14 items-center justify-center gap-2.5 rounded-md bg-lnk px-6 text-[16px] font-semibold text-white transition-colors hover:bg-brand"
+            >
+              {price === null
+                ? `Call to book ${services[service].name}`
+                : `Book ${services[service].name} for ${formatPrice(incVat(price))}`}
+              <ArrowRight size={16} weight="bold" />
+            </a>
+          </div>
+        </>
+      )}
     </div>
   );
 }

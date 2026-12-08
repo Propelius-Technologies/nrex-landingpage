@@ -1,149 +1,123 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
+import { List, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/ui/Logo";
-import { contact, site } from "@/content/nrex";
+import { useMode, type Mode } from "@/lib/mode";
+import { site } from "@/content/nrex";
 
 const links = [
-  { label: "How it works", href: "#how" },
-  { label: "Prices", href: "#quote" },
-  { label: "Business", href: "#business" },
-  { label: "Help", href: "#help" },
+  { href: "#prices", label: "Prices" },
+  { href: "#ways", label: "How to send" },
+  { href: "#track", label: "Tracking" },
+  { href: "#business", label: "Business" },
+  { href: "#coverage", label: "Locations" },
 ];
-const track = { label: "Track a parcel", href: site };
-const cta = { label: "Get a price", href: "#quote" };
+
+export function ModeSwitch({ className = "" }: { className?: string }) {
+  const { mode, setMode } = useMode();
+  const opts: { id: Mode; label: string }[] = [
+    { id: "individual", label: "Personal" },
+    { id: "business", label: "Business" },
+  ];
+  return (
+    <div
+      role="tablist"
+      aria-label="Who is sending?"
+      className={`relative flex rounded-md bg-bg-2 p-1 ring-1 ring-inset ring-line ${className}`}
+    >
+      {opts.map((o) => (
+        <button
+          key={o.id}
+          role="tab"
+          aria-selected={mode === o.id}
+          onClick={() => setMode(o.id)}
+          className={`relative z-10 rounded-[4px] px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 ${
+            mode === o.id ? "text-bg" : "text-ink-2 hover:text-ink"
+          }`}
+        >
+          {mode === o.id && (
+            <motion.span
+              layoutId="mode-pill"
+              className="absolute inset-0 -z-10 rounded-[4px] bg-ink"
+              transition={{ type: "spring", stiffness: 480, damping: 36 }}
+            />
+          )}
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const reduce = useReducedMotion();
   const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const next = y > 24;
-    if (next !== scrolled) setScrolled(next);
-  });
-
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
 
   return (
-    <>
-      <header className="fixed inset-x-0 top-0 flex justify-center px-4 pt-4 sm:pt-5" style={{ zIndex: "var(--z-nav)" }}>
-        <nav
-          aria-label="Primary"
-          className={`glass flex h-16 w-full max-w-[1180px] items-center justify-between rounded-full pl-2.5 pr-2.5 ring-1 ring-inset transition-[background-color,box-shadow] duration-700 ease-[var(--ease-heavy)] ${
-            scrolled
-              ? "bg-ink-900/75 ring-steel-200/10 backdrop-blur-xl shadow-[0_20px_50px_-25px_rgba(0,0,0,0.9)]"
-              : "bg-ink-900/30 ring-steel-200/[0.06] backdrop-blur-md"
-          }`}
-        >
-          <a href="#top" className="rounded-full pr-3" aria-label="NREX home">
-            <Logo />
+    <header
+      className={`sticky top-0 z-[var(--z-nav)] border-b-2 bg-bg/90 backdrop-blur-xl transition-colors duration-300 ${
+        scrolled ? "border-ink" : "border-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-5">
+        <a href="#top" aria-label="NREX home">
+          <Logo />
+        </a>
+
+        <div className="hidden items-center gap-7 lg:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="text-[14px] font-medium text-ink-2 transition-colors hover:text-ink">
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <ModeSwitch className="hidden md:flex" />
+          <a href={site} className="hidden text-[14px] font-medium text-ink-2 hover:text-ink sm:block">
+            Log in
           </a>
-
-          <ul className="hidden items-center gap-1 lg:flex">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="rounded-full px-4 py-2 text-[14px] font-medium text-steel-300 transition-colors duration-300 hover:text-steel-50"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-1.5">
-            <a
-              href={track.href}
-              className="hidden rounded-full px-4 py-2 text-[14px] font-medium text-steel-200 transition-colors hover:text-steel-50 sm:block"
-            >
-              {track.label}
-            </a>
-            <a
-              href={cta.href}
-              className="hidden rounded-full bg-signal-500 px-5 py-2.5 text-[14px] font-semibold text-ink-950 transition-[transform,background-color] duration-500 ease-[var(--ease-heavy)] hover:bg-signal-400 active:scale-[0.98] sm:block"
-            >
-              {cta.label}
-            </a>
-            <button
-              type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-              className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06] ring-1 ring-inset ring-steel-200/10 lg:hidden"
-            >
-              <span
-                className={`absolute h-[1.5px] w-[18px] bg-steel-100 transition-transform duration-500 ease-[var(--ease-heavy)] ${
-                  open ? "rotate-45" : "-translate-y-[4px]"
-                }`}
-              />
-              <span
-                className={`absolute h-[1.5px] w-[18px] bg-steel-100 transition-transform duration-500 ease-[var(--ease-heavy)] ${
-                  open ? "-rotate-45" : "translate-y-[4px]"
-                }`}
-              />
-            </button>
-          </div>
-        </nav>
-      </header>
+          <a
+            href="#quote"
+            className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep"
+          >
+            Get a price
+          </a>
+          <button
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-md bg-bg-2 text-ink ring-1 ring-inset ring-line lg:hidden"
+          >
+            {open ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
+          </button>
+        </div>
+      </nav>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.4, ease: [0.32, 0.72, 0, 1] }}
-            className="fixed inset-0 flex flex-col justify-between bg-ink-950/90 px-6 pb-10 pt-32 backdrop-blur-3xl lg:hidden"
-            style={{ zIndex: "var(--z-menu)" }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
-            <ul className="flex flex-col gap-2">
-              {[...links, track].map((l, i) => (
-                <li key={l.label} className="overflow-hidden">
-                  <motion.div
-                    initial={reduce ? false : { y: 48, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.08 + i * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <a
-                      href={l.href}
-                      onClick={() => setOpen(false)}
-                      className="font-wide block py-1 text-4xl font-bold tracking-[-0.03em] text-steel-50"
-                    >
-                      {l.label}
-                    </a>
-                  </motion.div>
-                </li>
+            <div className="px-5 py-4">
+              <ModeSwitch className="mb-3 w-max md:hidden" />
+              {links.map((l) => (
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-label block py-2 text-[34px] text-ink">
+                  {l.label}
+                </a>
               ))}
-            </ul>
-            <motion.div
-              initial={reduce ? false : { y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-4"
-            >
-              <a
-                href={cta.href}
-                onClick={() => setOpen(false)}
-                className="rounded-full bg-signal-500 py-4 text-center text-base font-semibold text-ink-950"
-              >
-                {cta.label}
-              </a>
-              <a href={contact.phoneHref} className="text-center text-sm text-steel-400">
-                {contact.phone}
-              </a>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

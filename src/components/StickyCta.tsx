@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
-/** Mobile-only bar that appears once the hero has scrolled away. */
+/** Mobile-only bar that appears once the hero quote form has scrolled away. */
 export function StickyCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const quote = document.getElementById("top");
+    const quote = document.getElementById("quote");
     if (!quote) return;
     const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting && e.boundingClientRect.top < 0));
     io.observe(quote);
@@ -19,17 +19,18 @@ export function StickyCta() {
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 16 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 bottom-0 z-[var(--z-cta)] border-t border-steel-200/[0.08] bg-ink-900/90 px-5 py-3 backdrop-blur-xl md:hidden"
+          initial={{ y: 100 }}
+          animate={{ y: 0 }}
+          exit={{ y: 100 }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="fixed inset-x-3 bottom-3 z-[var(--z-cta)] md:hidden"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-[15px] text-steel-400">
-              From <span className="font-semibold text-steel-50">£2.53</span> inc. VAT
+          <div className="flex items-center justify-between rounded-[10px] bg-paper py-2 pl-4 pr-2 text-lnk shadow-label ring-1 ring-lnk/10">
+            <span className="flex items-baseline gap-2">
+              <span className="field text-lnk-2">From</span>
+              <span className="font-label text-[28px]">£2.53</span>
             </span>
-            <a href="#quote" className="inline-flex h-11 items-center rounded-full bg-signal-500 px-5 text-[15px] font-semibold text-ink-950">
+            <a href="#quote" className="inline-flex h-11 items-center rounded-md bg-brand px-5 text-[15px] font-semibold text-white">
               Get a price
             </a>
           </div>

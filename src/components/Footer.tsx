@@ -1,13 +1,14 @@
 import { Logo } from "@/components/ui/Logo";
-import { cities, cityHref, contact, site } from "@/content/nrex";
+import { Barcode } from "@/components/ui/Barcode";
+import { contact, site } from "@/content/nrex";
 
 const cols = [
   {
     title: "Send",
     links: [
       ["Get a price", "#quote"],
-      ["Track a parcel", site],
-      ["Prices", "#quote"],
+      ["Track a parcel", "#track"],
+      ["Prices", "#prices"],
       ["What you can't send", `${site}/prohibited-items`],
     ],
   },
@@ -41,31 +42,31 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="px-5 pb-28 pt-20 sm:px-8 md:pb-12 lg:px-12">
-      <div className="mx-auto max-w-[1400px]">
+    <footer className="bg-carbon px-5 dark:border-t dark:border-white/10 pb-28 pt-16 text-white md:pb-12">
+      <div className="mx-auto max-w-[1360px]">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_repeat(4,1fr)] md:gap-10">
           <div className="col-span-2 md:col-span-1">
-            <Logo />
-            <p className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-steel-400">
+            <Logo tone="white" />
+            <p className="mt-4 max-w-[32ch] text-[14px] leading-relaxed text-white/65">
               Parcel booking for people and businesses across the UK and beyond.
             </p>
-            <p className="mt-4 text-[15px] leading-relaxed">
-              <a href={`mailto:${contact.email}`} className="text-steel-100 transition-colors hover:text-signal-300">
+            <p className="mt-4 font-mono text-[14px] leading-relaxed">
+              <a href={`mailto:${contact.email}`} className="font-semibold text-white hover:text-[#5fd08f]">
                 {contact.email}
               </a>
               <br />
-              <a href={contact.phoneHref} className="text-steel-100 transition-colors hover:text-signal-300">
+              <a href={contact.phoneHref} className="font-semibold text-white hover:text-[#5fd08f]">
                 {contact.phone}
               </a>
             </p>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-steel-500">{c.title}</h3>
+              <h3 className="field text-white/50">{c.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map(([l, h]) => (
                   <li key={l}>
-                    <a href={h} className="text-[15px] text-steel-300 transition-colors hover:text-steel-50">
+                    <a href={h} className="text-[14px] text-white/80 transition-colors hover:text-white">
                       {l}
                     </a>
                   </li>
@@ -74,23 +75,10 @@ export function Footer() {
             </div>
           ))}
         </div>
-
-        <div className="mt-14 border-t border-steel-200/[0.08] pt-8">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-steel-500">Local courier pages</h3>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-            {cities.map((c) => (
-              <li key={c.name}>
-                <a href={cityHref(c.slug)} className="text-[15px] text-steel-300 transition-colors hover:text-steel-50">
-                  {c.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-10 flex flex-col justify-between gap-2 text-[13px] text-steel-500 sm:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-[13px] text-white/55 sm:flex-row sm:items-center">
           <span>© {new Date().getFullYear()} NREX. All rights reserved.</span>
           <span>Prices include VAT unless marked + VAT.</span>
+          <Barcode value="NREX footer" className="h-8 w-40 text-white/80" />
         </div>
       </div>
     </footer>
