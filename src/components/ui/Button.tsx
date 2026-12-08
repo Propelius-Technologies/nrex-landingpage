@@ -1,26 +1,29 @@
 import type { ReactNode } from "react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "inverse";
+  variant?: "primary" | "ink" | "paper";
   className?: string;
+  arrow?: boolean;
 };
 
 const styles = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-hover",
-  secondary: "bg-surface text-ink ring-1 ring-inset ring-line-strong hover:bg-sunken",
-  inverse: "bg-white text-brand-deep hover:bg-white/90",
+  primary: "bg-brand text-white hover:bg-brand-deep",
+  ink: "bg-carbon text-white hover:bg-brand-deep",
+  paper: "bg-paper text-lnk ring-1 ring-inset ring-lnk/80 hover:bg-white",
 };
 
-/** Pill button. One label per intent across the page (see README). */
-export function Button({ href, children, variant = "primary", className = "" }: Props) {
+/** Rectangular button, 6px corners like the rest of the controls. */
+export function Button({ href, children, variant = "primary", className = "", arrow = true }: Props) {
   return (
     <a
       href={href}
-      className={`inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition-[background-color,transform] duration-300 active:translate-y-px ${styles[variant]} ${className}`}
+      className={`group inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-md px-6 text-[15px] font-semibold transition-[background-color,transform] duration-200 active:translate-y-px ${styles[variant]} ${className}`}
     >
       {children}
+      {arrow && <ArrowRight size={16} weight="bold" className="transition-transform duration-300 group-hover:translate-x-0.5" />}
     </a>
   );
 }

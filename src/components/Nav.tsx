@@ -22,22 +22,26 @@ export function ModeSwitch({ className = "" }: { className?: string }) {
     { id: "business", label: "Business" },
   ];
   return (
-    <div role="tablist" aria-label="Who is sending?" className={`relative flex rounded-full bg-sunken p-1 ${className}`}>
+    <div
+      role="tablist"
+      aria-label="Who is sending?"
+      className={`relative flex rounded-md bg-bg-2 p-1 ring-1 ring-inset ring-line ${className}`}
+    >
       {opts.map((o) => (
         <button
           key={o.id}
           role="tab"
           aria-selected={mode === o.id}
           onClick={() => setMode(o.id)}
-          className={`relative z-10 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 ${
-            mode === o.id ? "text-ink" : "text-ink-3 hover:text-ink"
+          className={`relative z-10 rounded-[4px] px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 ${
+            mode === o.id ? "text-bg" : "text-ink-2 hover:text-ink"
           }`}
         >
           {mode === o.id && (
             <motion.span
               layoutId="mode-pill"
-              className="absolute inset-0 -z-10 rounded-full bg-surface shadow-soft"
-              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              className="absolute inset-0 -z-10 rounded-[4px] bg-ink"
+              transition={{ type: "spring", stiffness: 480, damping: 36 }}
             />
           )}
           {o.label}
@@ -55,11 +59,11 @@ export function Nav() {
 
   return (
     <header
-      className={`sticky top-0 z-[var(--z-nav)] border-b bg-bg/85 backdrop-blur-xl transition-colors duration-300 ${
-        scrolled ? "border-line" : "border-transparent"
+      className={`sticky top-0 z-[var(--z-nav)] border-b-2 bg-bg/90 backdrop-blur-xl transition-colors duration-300 ${
+        scrolled ? "border-ink" : "border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-5">
+      <nav className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-5">
         <a href="#top" aria-label="NREX home">
           <Logo />
         </a>
@@ -79,7 +83,7 @@ export function Nav() {
           </a>
           <a
             href="#quote"
-            className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+            className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep"
           >
             Get a price
           </a>
@@ -87,7 +91,7 @@ export function Nav() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-sunken text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md bg-bg-2 text-ink ring-1 ring-inset ring-line lg:hidden"
           >
             {open ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
           </button>
@@ -106,12 +110,7 @@ export function Nav() {
             <div className="px-5 py-4">
               <ModeSwitch className="mb-3 w-max md:hidden" />
               {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="font-display block py-2.5 text-[22px] font-bold text-ink"
-                >
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-label block py-2 text-[40px] text-ink">
                   {l.label}
                 </a>
               ))}

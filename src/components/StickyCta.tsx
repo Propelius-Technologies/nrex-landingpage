@@ -25,11 +25,12 @@ export function StickyCta() {
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
           className="fixed inset-x-3 bottom-3 z-[var(--z-cta)] md:hidden"
         >
-          <div className="flex items-center justify-between rounded-full bg-surface py-2 pl-5 pr-2 shadow-soft ring-1 ring-line">
-            <span className="text-[14px] text-ink-2">
-              Parcels from <span className="font-semibold text-ink">£2.53</span>
+          <div className="flex items-center justify-between rounded-[10px] bg-paper py-2 pl-4 pr-2 text-lnk shadow-label ring-1 ring-lnk/10">
+            <span className="flex items-baseline gap-2">
+              <span className="field text-lnk-2">From</span>
+              <span className="font-label text-[28px]">£2.53</span>
             </span>
-            <a href="#quote" className="inline-flex h-10 items-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink">
+            <a href="#quote" className="inline-flex h-11 items-center rounded-md bg-brand px-5 text-[15px] font-semibold text-white">
               Get a price
             </a>
           </div>

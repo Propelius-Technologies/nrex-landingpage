@@ -1,96 +1,110 @@
 @import "tailwindcss";
 
 /*
-  NREX design system, v2
+  NREX design system, v3: "Shipping label"
 
-  Design read: consumer + small-seller parcel booking in the UK. Trust-first
-  commerce, brand-led, light by default with a full dark mode.
-  Dials: variance 6, motion 5, density 4.
+  Design read: consumer + small-seller parcel booking in the UK, built from
+  the brand's own physical material: the paper label, the green NREX tape,
+  barcodes, rubber stamps and tear-off tickets.
+  Dials: variance 8, motion 6, density 5.
 
-  Colour: cool neutral greys with ONE accent, the existing NREX green
-  (#14793F). No second accent anywhere on the page.
+  Colour: cool warehouse-grey floor, white label paper, near-black label ink
+  and ONE accent, NREX green (#14793F). Red appears only on a "refused" stamp
+  and on form errors, never as decoration.
 
   Shape system (follow everywhere):
-    - Containers, photos, panels:   20px  (rounded-[20px])
-    - Nested surfaces inside them:  12px  (rounded-xl)
-    - Buttons, inputs, chips, tabs: full pill (rounded-full)
+    - Labels, photos, panels: 10px die-cut corners (rounded-[10px])
+    - Controls, inputs, tags, buttons: 6px (rounded-md)
+    - Stamps: 8px double rule
 
-  Type: Bricolage Grotesque (already the live site's heading face) for
-  display, Geist for text, Geist Mono for tracking numbers only.
+  Type:
+    - .font-label  Bricolage Grotesque, condensed (wdth 75), caps. Label lettering.
+    - .field       Geist Mono caps, the small field names printed on labels.
+    - Geist        everything people read in sentences.
+
+  Labels are physical objects, so they stay paper-white in dark mode; only
+  the floor and the text printed directly on it switch.
 */
 
 :root {
   color-scheme: light;
-  --bg: #f3f5f3;
-  --surface: #fbfcfb;
-  --sunken: #e8ece9;
-  --line: rgba(17, 22, 19, 0.1);
-  --line-strong: rgba(17, 22, 19, 0.18);
-  --ink: #111613;
-  --ink-2: #47514b;
-  --ink-3: #5c6660;
+  --bg: #e3e7e3;
+  --bg-2: #d8ddd9;
+  --ink: #0d100e;
+  --ink-2: #3c453f;
+  --ink-3: #555e58;
+  --line: rgba(13, 16, 14, 0.14);
+  --line-strong: rgba(13, 16, 14, 0.3);
   --accent: #14793f;
   --accent-hover: #0f6936;
   --accent-ink: #ffffff;
-  --accent-soft: #e0eee4;
-  --accent-text: #0f6936;
-  --danger: #b42318;
-  --shadow: 0 1px 2px rgba(17, 40, 26, 0.06), 0 12px 32px -18px rgba(17, 40, 26, 0.28);
+  --accent-text: #0e6534;
 
-  /* z-index scale: sticky cta 35, nav 40, menu 45, grain 60 */
+  /* Label paper: stays light in both themes. */
+  --paper: #fcfcfa;
+  --paper-2: #f0f2ef;
+  --lnk: #0d100e;
+  --lnk-2: #48514b;
+  --lnk-line: rgba(13, 16, 14, 0.16);
+  --danger: #b42318;
+
+  --shadow-label: 0 1px 0 rgba(13, 30, 20, 0.08), 0 2px 4px rgba(13, 30, 20, 0.06), 0 24px 48px -24px rgba(13, 40, 24, 0.35);
+
   --z-cta: 35;
   --z-nav: 40;
   --z-menu: 45;
-  --z-grain: 60;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #0b0f0d;
-    --surface: #131916;
-    --sunken: #0f1411;
-    --line: rgba(238, 242, 239, 0.1);
-    --line-strong: rgba(238, 242, 239, 0.2);
-    --ink: #eef2ef;
-    --ink-2: #b6c0ba;
-    --ink-3: #97a19b;
-    --accent: #2fa25c;
-    --accent-hover: #3bb56a;
-    --accent-ink: #04140b;
-    --accent-soft: rgba(47, 162, 92, 0.16);
-    --accent-text: #63c98d;
-    --danger: #f97066;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+    --bg: #0c0f0d;
+    --bg-2: #141916;
+    --ink: #edf1ee;
+    --ink-2: #b9c3bd;
+    --ink-3: #98a29c;
+    --line: rgba(237, 241, 238, 0.12);
+    --line-strong: rgba(237, 241, 238, 0.28);
+    --accent: #2b9d57;
+    --accent-hover: #34b062;
+    --accent-ink: #ffffff;
+    --accent-text: #6bd093;
+    --paper: #eceeeb;
+    --paper-2: #dfe3e0;
+    --shadow-label: 0 2px 4px rgba(0, 0, 0, 0.4), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
   }
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-sunken: var(--sunken);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
+  --color-bg-2: var(--bg-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
   --color-accent-text: var(--accent-text);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-lnk: var(--lnk);
+  --color-lnk-2: var(--lnk-2);
+  --color-lnk-line: var(--lnk-line);
   --color-danger: var(--danger);
 
-  /* Fixed brand values for the tape and the colour-block CTA. */
+  /* Fixed brand values (tape, stamps, ink blocks). Same in both themes. */
   --color-brand: #14793f;
-  --color-brand-deep: #0d5a2e;
+  --color-brand-deep: #0c5229;
+  --color-carbon: #0d100e;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --shadow-soft: var(--shadow);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-label: var(--shadow-label);
 }
 
 html {
@@ -105,8 +119,18 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* Label lettering: condensed caps, set tight like print on a shipping label. */
+.font-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.86;
 }
 
 .font-display {
@@ -114,22 +138,57 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* Fine grain on a fixed layer so it never repaints on scroll. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-grain);
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Field names printed on labels (FROM, TO, WEIGHT). */
+.field {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* NREX parcel tape, the brand's one signature motif. */
+/* NREX parcel tape. */
 .tape {
   background-color: var(--color-brand);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.1));
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.12)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px);
   color: #fff;
+  box-shadow: 0 6px 18px -8px rgba(5, 40, 20, 0.55);
+}
+.tape-deep {
+  background-color: var(--color-brand-deep);
+}
+
+/* Perforated tear line between ticket stubs. */
+.perf-x {
+  background-image: radial-gradient(circle, var(--lnk-line) 1.2px, transparent 1.6px);
+  background-size: 8px 3px;
+  background-repeat: repeat-x;
+  height: 3px;
+}
+.perf-y {
+  background-image: radial-gradient(circle, var(--lnk-line) 1.2px, transparent 1.6px);
+  background-size: 3px 8px;
+  background-repeat: repeat-y;
+  width: 3px;
+}
+
+/* Ticket: semicircle notches cut from both sides at --notch from the top. */
+.ticket {
+  --notch: 50%;
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 var(--notch), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% var(--notch), transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 var(--notch), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% var(--notch), transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* Rubber-stamp ink: uneven coverage via an SVG noise mask. */
+.stamp-ink {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 @keyframes marquee {
@@ -141,7 +200,7 @@ body::after {
   }
 }
 .animate-marquee {
-  animation: marquee 50s linear infinite;
+  animation: marquee 60s linear infinite;
 }
 
 /* Lenis */
@@ -156,31 +215,32 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Range input */
+/* Range input, styled as a scale rule. Used on paper, so it uses label ink. */
 input[type="range"].range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent) 0 var(--fill, 0%), var(--line-strong) var(--fill, 0%));
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-brand) 0 var(--fill, 0%), var(--lnk-line) var(--fill, 0%));
+  cursor: pointer;
 }
 input[type="range"].range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 2px solid var(--accent);
-  box-shadow: var(--shadow);
+  width: 22px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--lnk);
+  border: 3px solid var(--paper);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   cursor: grab;
 }
 input[type="range"].range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 2px solid var(--accent);
+  width: 18px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--lnk);
+  border: 3px solid var(--paper);
   cursor: grab;
 }
 

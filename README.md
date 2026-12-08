@@ -20,24 +20,31 @@ npm run build
 | Long SEO text blocks and emoji icons | Short sections, each built around one useful tool: hand-over options, a tracking timeline, a bulk calculator, a "Can I send it?" search and a coverage map |
 | Contradictions ("24/7 support" vs 1-3h replies) | One source of truth in `src/content/nrex.ts` |
 
-## v2: removing the "AI-generated" look
+## v3: the shipping-label design
 
-v1 used neon accents, eyebrow labels, card grids, several marquees, a fake 3D parcel and stacked decorative effects. v2 rebuilds the page under these rules:
+v2 removed the AI tells but ended up plain. v3 gives the page one idea that only a courier can own: **every block is a piece of parcel paperwork**, laid on a cool warehouse-grey floor.
 
-- **One accent, one palette.** NREX brand green on cool neutrals, with a real dark mode via `prefers-color-scheme`. All colours are tokens in `globals.css`.
-- **One radius system.** Containers 20px, nested surfaces 12px, interactive controls are pills.
-- **Real photography.** NREX's own brand photos replace the illustrations and fake UI screenshots.
-- **Cards only where elevation means something.** Lists, stats and inclusions use rules and whitespace.
-- **Plain copy.** No eyebrows, no em dashes, short sentences and one label per action ("Get a price").
-- **Restrained motion.** One marquee (the route strip), reveal-on-scroll and a tracking timeline that plays once. No scroll listeners, and `prefers-reduced-motion` is respected.
-- **Accessible forms.** Labels sit above inputs, errors appear inline and live regions announce results.
+- **Materials:** white label paper with ruled fields, NREX green tape, barcodes, rubber stamps and tear-off tickets.
+- **The quote form is a real label.** From/To, weight and service are its fields, the service code prints in the corner and the barcode reprints as you type.
+- **Moments that reward interaction:**
+  - Prices roll when the weight changes.
+  - The tracking label gets stamped DELIVERED.
+  - "Can I send it?" stamps ACCEPTED, CONDITIONS or REFUSED.
+  - The bulk calculator prints as a dispatch manifest with a double-ruled saving.
+- **Type:** Bricolage Grotesque condensed (wdth 75) in capitals for label lettering, Geist Mono for field names and tracking numbers, and Geist for sentences.
+- **Rules kept from v2:**
+  - NREX green is the only accent. Red appears only on a REFUSED stamp and on form errors.
+  - One radius system: 10px die-cut labels and photos, 6px controls.
+  - One marquee (the route tape), no eyebrows, no em dashes and one CTA label per action.
+  - `prefers-reduced-motion` is respected.
+- **Dark mode:** the floor goes dark and the labels stay paper-white, because they are physical objects.
 
 ## Structure
 
 - `src/content/nrex.ts`: every price, limit, city, FAQ and photo. Edit rates here only.
 - `src/lib/mode.tsx`: Personal / Business mode context.
 - `src/components/sections/*`: one file per section. `Sections.tsx` sets the order for each mode.
-- `src/components/ui/*`: Button, Logo and Reveal.
+- `src/components/ui/*`: Barcode, Stamp, Tape, SectionHead, Button, Logo and Reveal.
 
 ## Before launch
 
