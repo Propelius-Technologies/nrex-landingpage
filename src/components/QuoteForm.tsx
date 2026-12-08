@@ -1,10 +1,11 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowRight, ArrowsDownUp, ArrowsLeftRight } from "@phosphor-icons/react";
 import { contact, formatPrice, incVat, services, site, weightBands, type ServiceId } from "@/content/nrex";
 import { Barcode } from "@/components/ui/Barcode";
+import { Rolling } from "@/components/ui/Rolling";
 import { Logo } from "@/components/ui/Logo";
 
 const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
@@ -64,7 +65,6 @@ function PostcodeField({
  * in is a field on the label, and the barcode reprints as they type.
  */
 export function QuoteForm() {
-  const reduce = useReducedMotion();
   const [tab, setTab] = useState<Tab>("send");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -230,18 +230,7 @@ export function QuoteForm() {
                 >
                   <span className={`field ${on ? "text-white/75" : "text-lnk-2"}`}>{services[id].name}</span>
                   <span className="font-label mt-1.5 text-[clamp(1.6rem,3vw,2.25rem)]">
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.span
-                        key={`${id}-${weight}`}
-                        initial={reduce ? false : { y: 14, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={reduce ? undefined : { y: -14, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="inline-block"
-                      >
-                        {p === null ? "Call" : formatPrice(incVat(p))}
-                      </motion.span>
-                    </AnimatePresence>
+                    <Rolling text={p === null ? "Call" : formatPrice(incVat(p))} />
                   </span>
                   <span className={`mt-1 text-[12px] leading-tight ${on ? "text-white/80" : "text-lnk-2"}`}>{services[id].eta}</span>
                 </button>

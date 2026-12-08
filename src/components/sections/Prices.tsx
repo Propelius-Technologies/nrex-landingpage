@@ -1,31 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { CaretDown } from "@phosphor-icons/react";
 import { formatPrice, incVat, services, weightBands, type ServiceId } from "@/content/nrex";
+import { Rolling } from "@/components/ui/Rolling";
 import { SectionHead } from "@/components/ui/SectionHead";
 
 const codes: Record<ServiceId, string> = { standard: "STD", nextDay: "NXT", sameDay: "SDY" };
 
-function Rolling({ text }: { text: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <span className="inline-flex overflow-hidden">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={text}
-          initial={reduce ? false : { y: "100%" }}
-          animate={{ y: 0 }}
-          exit={reduce ? undefined : { y: "-100%" }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {text}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
 
 /** Rate card: a parcel scale on the left, three tear-off tickets on the right. */
 export function Prices() {

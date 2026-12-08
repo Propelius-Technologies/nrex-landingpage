@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FileCsv, ChartLineUp, Headset, Receipt } from "@phosphor-icons/react";
 import { bulkTiers, formatPrice, photos, site, STANDARD_RATE } from "@/content/nrex";
+import { Rolling } from "@/components/ui/Rolling";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Button } from "@/components/ui/Button";
 import { Tape } from "@/components/ui/Tape";
@@ -12,24 +12,6 @@ import { Tape } from "@/components/ui/Tape";
 /** Logarithmic slider: 5 to 50 parcels get as much travel as 250 to 1,000. */
 const toParcels = (v: number) => Math.round(5 * Math.pow(200, v / 100));
 
-function Rolling({ text }: { text: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <span className="inline-flex overflow-hidden">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={text}
-          initial={reduce ? false : { y: "70%", opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={reduce ? undefined : { y: "-70%", opacity: 0 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {text}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
 
 const perks = [
   { icon: FileCsv, title: "Upload a CSV", body: "Add every order at once and print all the labels together." },

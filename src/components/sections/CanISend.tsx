@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle, WarningCircle, XCircle, MagnifyingGlass } from "@phosphor-icons/react";
 import { sendables, site, type Verdict } from "@/content/nrex";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -81,12 +80,11 @@ export function CanISend() {
         {/* Quick picks */}
         <div className="flex flex-col gap-8 lg:col-span-6 lg:pl-6">
           <ul className="flex flex-wrap gap-2">
-            <AnimatePresence initial={false}>
               {matches.map((x) => {
                 const L = look[x.verdict];
                 const on = current?.item === x.item;
                 return (
-                  <motion.li key={x.item} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <li key={x.item}>
                     <button
                       onClick={() => {
                         setQ("");
@@ -99,10 +97,9 @@ export function CanISend() {
                       <L.icon size={17} weight="fill" className={on ? "text-white" : L.dot} />
                       {x.item}
                     </button>
-                  </motion.li>
+                  </li>
                 );
               })}
-            </AnimatePresence>
           </ul>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-2">
             <span className="flex items-center gap-1.5">
