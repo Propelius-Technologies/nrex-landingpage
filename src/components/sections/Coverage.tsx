@@ -123,9 +123,26 @@ const W = (1.9 - MIN_LNG) * K * S + 20;
 const H = (MAX_LAT - 49.8) * S + 20;
 const pts = cities.map((c) => ({ ...c, ...project(c.lng, c.lat) }));
 
+/** City name tag beside a map point. Flips to the left when it would run off the east edge. */
+function MapTag({ x, y, name }: { x: number; y: number; name: string }) {
+  const w = name.length * 10 + 20;
+  const left = x + 14 + w > W - 4;
+  const bx = left ? x - 14 - w : x + 14;
+  return (
+    <g pointerEvents="none">
+      <rect x={x - 6.5} y={y - 6.5} width={13} height={13} rx={1.5} className="fill-brand" />
+      <rect x={bx} y={y - 15} width={w} height={30} rx={4} className="fill-lnk" />
+      <text x={bx + w / 2} y={y + 5.5} textAnchor="middle" className="fill-white" fontSize={16} fontWeight={600}>
+        {name}
+      </text>
+    </g>
+  );
+}
+
 /** The UK printed as a delivery-zone map. Hovering a city tag marks it on the map. */
 export function Coverage() {
   const [hover, setHover] = useState<string | null>(null);
+  const active = pts.find((p) => p.name === hover);
 
   return (
     <section id="coverage" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 py-12 md:py-16">
@@ -164,17 +181,11 @@ export function Coverage() {
                       className={on ? "fill-brand" : "fill-lnk"}
                       style={{ transition: "all 200ms" }}
                     />
-                    {on && (
-                      <g>
-                        <rect x={p.x + 14} y={p.y - 14} width={p.name.length * 10.5 + 18} height={28} rx={3} className="fill-lnk" />
-                        <text x={p.x + 23} y={p.y + 5.5} className="fill-white" fontSize={16} fontWeight={600}>
-                          {p.name}
-                        </text>
-                      </g>
-                    )}
                   </g>
                 );
               })}
+              {/* The name tag is drawn last so no other city square sits on top of it. */}
+              {active && <MapTag x={active.x} y={active.y} name={active.name} />}
             </svg>
           </div>
           <div className="flex items-center justify-between border-t-2 border-lnk px-6 py-3">
