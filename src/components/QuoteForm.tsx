@@ -1,13 +1,13 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ArrowsLeftRight, CaretDown } from "@phosphor-icons/react";
+import { ArrowsLeftRight, ArrowUpRight, CaretDown } from "@phosphor-icons/react";
 import { contact, formatPrice, incVat, services, site, weightBands, type ServiceId } from "@/content/nrex";
 
 const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 
 const field =
-  "h-12 w-full rounded-xl bg-bg px-4 text-[17px] text-ink ring-1 ring-inset ring-line outline-none transition-shadow placeholder:text-ink-3 focus:ring-2 focus:ring-accent";
+  "h-[52px] w-full rounded-2xl bg-white/[0.03] px-4 font-mono text-[16px] text-steel-50 ring-1 ring-inset ring-steel-200/10 outline-none transition-shadow placeholder:text-steel-600 focus:ring-2 focus:ring-signal-500";
 
 function PostcodeField({
   label,
@@ -30,7 +30,7 @@ function PostcodeField({
   const invalid = (touched && value.trim() !== "" && bad) || (showError && bad);
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block text-[13px] text-ink-2">
+      <label htmlFor={id} className="mb-2 block text-sm text-steel-400">
         {label}
       </label>
       <input
@@ -45,10 +45,10 @@ function PostcodeField({
         maxLength={8}
         aria-invalid={invalid}
         aria-describedby={invalid ? `${id}-err` : undefined}
-        className={`${field} ${invalid ? "ring-danger" : ""}`}
+        className={`${field} ${invalid ? "ring-danger/70" : ""}`}
       />
       {invalid && (
-        <p id={`${id}-err`} className="mt-1.5 text-[13px] text-danger">
+        <p id={`${id}-err`} className="mt-2 text-[13px] text-danger">
           Enter a full UK postcode, like {placeholder}.
         </p>
       )}
@@ -79,80 +79,100 @@ export function QuoteForm() {
   };
 
   return (
-    <div id="quote" className="scroll-mt-24 rounded-2xl bg-surface p-5 sm:p-7">
-      <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-        <PostcodeField label="From" value={from} onChange={setFrom} placeholder="BD6 3AH" showError={showErrors} inputRef={fromRef} />
-        <PostcodeField label="To" value={to} onChange={setTo} placeholder="LS1 4AP" showError={showErrors} inputRef={toRef} />
-        <button
-          type="button"
-          aria-label="Swap postcodes"
-          onClick={() => {
-            setFrom(to);
-            setTo(from);
-          }}
-          className="absolute left-1/2 top-[38px] hidden h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-surface text-ink-2 ring-1 ring-line transition-colors hover:text-ink sm:flex"
-        >
-          <ArrowsLeftRight size={14} />
-        </button>
-      </div>
-
-      <div className="mt-4">
-        <label htmlFor={weightId} className="mb-1.5 block text-[13px] text-ink-2">
-          Weight
-        </label>
+    <div className="bezel" data-pkg="quote">
+      <div className="bezel-core relative overflow-hidden p-6 sm:p-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_70%_at_100%_0%,rgba(34,179,94,0.12),transparent_60%)]"
+        />
         <div className="relative">
-          <select id={weightId} value={weight} onChange={(e) => setWeight(e.target.value)} className={`${field} appearance-none pr-10`}>
-            {weightBands.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.short.replace("-", " to ")}, {b.label.toLowerCase()}
-              </option>
-            ))}
-          </select>
-          <CaretDown size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-2" />
+          <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+            <PostcodeField label="From" value={from} onChange={setFrom} placeholder="BD6 3AH" showError={showErrors} inputRef={fromRef} />
+            <PostcodeField label="To" value={to} onChange={setTo} placeholder="LS1 4AP" showError={showErrors} inputRef={toRef} />
+            <button
+              type="button"
+              aria-label="Swap postcodes"
+              onClick={() => {
+                setFrom(to);
+                setTo(from);
+              }}
+              className="absolute left-1/2 top-[42px] hidden h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full bg-ink-800 text-steel-300 ring-1 ring-inset ring-steel-200/15 transition-[color,transform] duration-500 ease-[var(--ease-heavy)] hover:rotate-180 hover:text-steel-50 sm:flex"
+            >
+              <ArrowsLeftRight size={15} />
+            </button>
+          </div>
+
+          <div className="mt-4">
+            <label htmlFor={weightId} className="mb-2 block text-sm text-steel-400">
+              Weight
+            </label>
+            <div className="relative">
+              <select
+                id={weightId}
+                value={weight}
+                onChange={(e) => setWeight(e.target.value)}
+                className={`${field} appearance-none pr-10 font-sans`}
+              >
+                {weightBands.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.short.replace("-", " to ")}, {b.label.toLowerCase()}
+                  </option>
+                ))}
+              </select>
+              <CaretDown size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-steel-400" />
+            </div>
+          </div>
+
+          <fieldset className="mt-6">
+            <legend className="mb-2 text-sm text-steel-400">Service</legend>
+            <div className="grid gap-2">
+              {(Object.keys(services) as ServiceId[]).map((id) => {
+                const p = band.prices[id];
+                const on = id === service;
+                return (
+                  <label
+                    key={id}
+                    className={`flex cursor-pointer items-center gap-4 rounded-2xl px-4 py-3.5 ring-1 ring-inset transition-[background-color,box-shadow] duration-500 ease-[var(--ease-heavy)] ${
+                      on ? "bg-signal-500/[0.09] ring-signal-500/50" : "bg-white/[0.02] ring-steel-200/[0.08] hover:bg-white/[0.05]"
+                    }`}
+                  >
+                    <input type="radio" name="service" value={id} checked={on} onChange={() => setService(id)} className="sr-only" />
+                    <span
+                      aria-hidden
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-1 ring-inset transition-colors ${
+                        on ? "bg-signal-500 ring-signal-400" : "ring-steel-500"
+                      }`}
+                    >
+                      {on && <span className="h-1.5 w-1.5 rounded-full bg-ink-950" />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold leading-tight text-steel-50">{services[id].name}</span>
+                      <span className="block text-[13px] leading-snug text-steel-400">{services[id].eta}</span>
+                    </span>
+                    <span className="font-semiwide text-lg font-bold tracking-[-0.02em] text-steel-50">
+                      {p === null ? <span className="text-[15px] font-medium text-steel-400">Call us</span> : formatPrice(incVat(p))}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <a
+            href={price === null ? contact.phoneHref : site}
+            onClick={book}
+            className="group mt-6 flex h-14 items-center justify-between rounded-full bg-signal-500 py-2 pl-6 pr-2 text-[15px] font-semibold text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-12px_rgba(34,179,94,0.5)] transition-[transform,background-color] duration-500 ease-[var(--ease-heavy)] hover:bg-signal-400 active:scale-[0.99]"
+          >
+            <span>
+              {price === null ? `Call to book ${services[service].name}` : `Book ${services[service].name} for ${formatPrice(incVat(price))}`}
+            </span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-950/90 text-signal-300 transition-transform duration-500 ease-[var(--ease-heavy)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+              <ArrowUpRight size={16} weight="bold" />
+            </span>
+          </a>
+          <p className="mt-4 text-center text-[13px] text-steel-500">Prices include VAT. Tracking and parcel cover included.</p>
         </div>
       </div>
-
-      <fieldset className="mt-5">
-        <legend className="mb-1.5 text-[13px] text-ink-2">Service</legend>
-        <div className="overflow-hidden rounded-xl bg-bg ring-1 ring-inset ring-line">
-          {(Object.keys(services) as ServiceId[]).map((id) => {
-            const p = band.prices[id];
-            const on = id === service;
-            return (
-              <label
-                key={id}
-                className={`flex cursor-pointer items-center gap-3.5 border-b border-line px-4 py-3.5 transition-colors last:border-0 ${
-                  on ? "bg-accent-soft" : "hover:bg-surface"
-                }`}
-              >
-                <input type="radio" name="service" value={id} checked={on} onChange={() => setService(id)} className="sr-only" />
-                <span
-                  aria-hidden
-                  className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ring-1 ring-inset transition-colors ${
-                    on ? "bg-accent ring-accent" : "ring-ink-3"
-                  }`}
-                >
-                  {on && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-medium leading-tight text-ink">{services[id].name}</span>
-                  <span className="block text-[13px] leading-snug text-ink-2">{services[id].eta}</span>
-                </span>
-                <span className="text-[17px] font-medium text-ink">{p === null ? "Call us" : formatPrice(incVat(p))}</span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      <a
-        href={price === null ? contact.phoneHref : site}
-        onClick={book}
-        className="mt-5 flex h-12 items-center justify-center rounded-full bg-accent px-6 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover"
-      >
-        {price === null ? `Call to book ${services[service].name}` : `Book ${services[service].name} for ${formatPrice(incVat(price))}`}
-      </a>
-      <p className="mt-3 text-center text-[13px] text-ink-3">Prices include VAT. Tracking and parcel cover included.</p>
     </div>
   );
 }

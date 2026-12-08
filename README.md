@@ -2,7 +2,7 @@
 
 A conversion-focused redesign of the [nrex.uk](https://nrex.uk) homepage.
 
-**Stack:** Next.js 16 (App Router), React 19, Tailwind CSS 4, Motion, Lenis and Phosphor icons.
+**Stack:** Next.js 16 (App Router), React 19, Tailwind CSS 4, three.js with React Three Fiber, GSAP, Motion, Lenis and Phosphor icons.
 
 ```bash
 npm install
@@ -16,25 +16,19 @@ npm run build
 | --- | --- |
 | The quote form shows no prices until you book | Standard, Next Day and Same Day prices appear as soon as a weight is picked. Postcodes are checked inline |
 | Pricing tables are hidden on the Bulk and Same Day pages | Every weight and service in one plain table, with an inc/ex VAT switch |
-| Long SEO text blocks and emoji icons | Eight short sections, each saying one thing |
+| Long SEO text blocks and emoji icons | Eight sections, each saying one thing |
 | Contradictions ("24/7 support" vs 1-3h replies) | One source of truth in `src/content/nrex.ts` |
 
-## v4: Quiet
+## v5: Night route
 
-v3 (the shipping-label design) had too many competing ideas: four type treatments, tape, stamps, barcodes, rotated objects and thirteen sections. v4 rebuilds the page around restraint, so the price and the one action are obvious.
+Built in the same language as the PTTR1 page: one dark graphite theme, one signal colour, a wide display cut, and a single parcel that travels down the page.
 
-- **One font, two weights.** Geist 400 for reading, 500 for headings, prices, labels and buttons. No bold, no capitals, no mono. Type scale: 13 / 15 / 17 / 20 / 28 / 40 / 56px.
-- **One accent.** NREX green is used for actions, the selected service and the Next Day column only.
-- **No shadows.** Surfaces are separated by a soft tint or a 1px hairline. Corners: 16px surfaces, 12px inputs, pill buttons.
-- **Eight sections:** hero with quote, four facts, price table, how it works, what's included, business, questions, closing line. Cities moved to the footer, and "what can't I send" became a question.
-- **Motion:** a short fade on first view. Nothing loops or bounces. `prefers-reduced-motion` is respected.
-- **Dark mode** follows the system setting with the same rules.
-
-## Structure
-
-- `src/content/nrex.ts`: every price, limit, city, FAQ and photo. Edit rates here only.
-- `src/components/sections/*`: one file per section, in page order in `src/app/page.tsx`.
-- `src/components/ui/*`: SectionHead, Button, Logo and Reveal.
+- **Hero:** a procedural 3D NREX van (`three/VanScene.tsx`) drives in. The hero pins for 1.5 screens while the van turns, its rear doors open and one parcel slides out onto the road.
+- **The travelling parcel** (`three/PackageCourier.tsx`) takes over from the van. It docks on each step of the status rail, then on the shipping label (which stamps "Delivered"), the quote form, and finally the Get a price button.
+- **Sections:** hero, how it works (sticky status rail), photo band, what's included (bento with a tilting label, slot countdown, scan track and delivery photos), quote form beside every price, business calculator, questions, closing.
+- **Type:** Archivo only. Headings use the wide cut at 800, sub-heads the semi-wide cut at 700, body at 400. Geist Mono is used only for postcodes, tracking numbers and times.
+- **Colour:** graphite and steel, with NREX green as the only accent.
+- **Motion:** GSAP ScrollTrigger and Lenis share one ticker. Under `prefers-reduced-motion` the pin, the travelling parcel and the reveals are all switched off.
 
 ## Before launch
 

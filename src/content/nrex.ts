@@ -142,3 +142,75 @@ export function formatPrice(n: number) {
 export function incVat(n: number) {
   return Math.round(n * (1 + VAT) * 100) / 100;
 }
+
+/* ---------- v5 page copy ---------- */
+
+export const hero = {
+  eyebrow: "UK parcel delivery",
+  title: ["Send a parcel", "anywhere in the UK."],
+  sub: "From £2.53 with live tracking, a one-hour delivery slot and parcel cover on every booking. Drop it at one of 2,800+ lockers, or we collect.",
+};
+
+/** The five statuses a parcel moves through. Drives the sticky rail and the travelling parcel. */
+export const steps = [
+  {
+    status: "Booked",
+    verb: "Get a price and book",
+    body: "Two postcodes and a weight. The price you see is the price you pay, with no surcharge for postcode or size.",
+    points: ["Standard, Next Day or Same Day", "Label by email", "Tracking number at once"],
+  },
+  {
+    status: "Dropped off",
+    verb: "Drop it off, or we collect",
+    body: "Take it to any of 2,800+ lockers and ParcelShops near you, most open late and at weekends. Or book a collection from your door.",
+    points: ["2,800+ drop-off points", "Lockers open 24/7", "Doorstep collection"],
+  },
+  {
+    status: "In transit",
+    verb: "Tracked on every scan",
+    body: "Every scan from drop-off to doorstep, for you and your recipient, on the web and in the NREX app.",
+    points: ["Live status", "Real-time alerts", "Share the link"],
+  },
+  {
+    status: "Out for delivery",
+    verb: "A one-hour slot on the day",
+    body: "Your recipient gets a one-hour window on the morning of delivery, and can move it if it no longer works.",
+    points: ["1-hour delivery slot", "Easy rescheduling", "Safe place or neighbour"],
+  },
+  {
+    status: "Delivered",
+    verb: "Delivered, with a photo",
+    body: "A photo confirms exactly where the parcel was left. If nobody is in, we try again before redirecting to the nearest pickup point.",
+    points: ["Photo on delivery", "Multiple attempts", "Parcel cover included"],
+  },
+];
+
+export type Feature = { title: string; tagline: string; points: string[] };
+
+export const features: Record<"label" | "slot" | "tracking" | "photo" | "cover", Feature> = {
+  label: {
+    title: "One label, every detail",
+    tagline: "Book in under a minute. The label, tracking number and cover are ready before you leave the page.",
+    points: ["Print at home or show a QR code", "Tracking number at booking"],
+  },
+  slot: {
+    title: "A one-hour slot",
+    tagline: "Recipients know the hour, not just the day, so someone is in.",
+    points: ["Sent on the morning of delivery", "Move it if plans change"],
+  },
+  tracking: {
+    title: "Live tracking",
+    tagline: "Every scan, from drop-off to doorstep, for sender and recipient.",
+    points: ["Web and NREX app", "Alerts at every stage"],
+  },
+  photo: {
+    title: "Proof at the door",
+    tagline: "A photo confirms where it was left. Safe place, neighbour or a pickup point, your call.",
+    points: ["Photo on delivery", "Multiple attempts before redirecting"],
+  },
+  cover: {
+    title: "Covered, as standard",
+    tagline: "Complimentary parcel cover on every booking. Claims are raised from your account.",
+    points: ["No add-on to buy", "Support replies in 1-3 hours"],
+  },
+};

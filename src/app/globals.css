@@ -1,110 +1,199 @@
 @import "tailwindcss";
 
 /*
-  NREX design system, v4: "Quiet"
+  NREX design system, v5: "Night route"
 
-  Design read: consumer and small-seller parcel booking in the UK. The page
-  should feel like a calm, competent service: say less, show prices plainly,
-  and let the one action (get a price) be obvious.
-  Dials: variance 5, motion 3, density 3.
+  Built on the same language as the PTTR1 page: one dark graphite theme,
+  one signal colour, a wide display cut, and a single parcel that travels
+  down the page from the van in the hero to the final button.
 
   Rules (follow everywhere):
-    - One family: Geist. Two weights only: 400 for reading, 500 for
-      headings, prices, labels and buttons. No bold, no capitals, no mono.
-    - Type scale: 13 / 15 / 17 / 20 / 28 / 40 / 56px.
-    - One accent, NREX green, for actions and small marks only.
-    - Surfaces are separated by a soft tint or a 1px hairline. No shadows.
-    - Corners: 16px surfaces, 12px inputs, full pill buttons and chips.
-    - Motion: a short fade on first view. Nothing loops, nothing bounces.
+    - Type: Archivo only. Headings use the wide cut (.font-wide) at 800,
+      sub-heads the semi-wide cut at 700, reading text at 400, labels and
+      buttons at 600. Mono (Geist Mono) only for tracking numbers, times
+      and postcodes.
+    - Colour: graphite + cool steel. NREX green is the ONLY accent and is
+      rationed to primary actions, the active step and one highlight per
+      section. Never green text on long copy.
+    - Surfaces: double-bezel cards (.bezel / .bezel-core) where something
+      deserves to be held; hairlines everywhere else.
+    - Corners: 28px cards, 16px inner panels, full pill buttons and chips.
+    - Motion: heavy ease (--ease-heavy), slow reveals with a soft blur,
+      scroll-driven hero. No bounce, no loops except the dock pulse.
+
+  Theme lock: dark. The van, the parcel and the light only read on a
+  dark stage, so there is no light variant.
 */
 
+@theme {
+  --color-ink-950: #070a09;
+  --color-ink-900: #0b0f0d;
+  --color-ink-850: #101512;
+  --color-ink-800: #151c18;
+  --color-ink-700: #1d2621;
+  --color-ink-600: #2a352f;
+
+  --color-steel-600: #4c5751;
+  --color-steel-500: #6b7770;
+  --color-steel-400: #8b968f;
+  --color-steel-300: #aab4ae;
+  --color-steel-200: #c9d1cc;
+  --color-steel-100: #e7ece9;
+  --color-steel-50: #f3f6f4;
+
+  /* NREX green, lifted so it reads on graphite without glowing. */
+  --color-signal-300: #86e0a8;
+  --color-signal-400: #45cc7a;
+  --color-signal-500: #22b35e;
+  --color-signal-600: #18904a;
+  --color-signal-950: #07210f;
+
+  --color-danger: #f07167;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-heavy: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 :root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --surface: #f4f6f5;
-  --surface-2: #eceeed;
-  --ink: #111513;
-  --ink-2: #565e59;
-  --ink-3: #7a827d;
-  --line: #e3e6e4;
-  --accent: #14793f;
-  --accent-hover: #0f6533;
-  --accent-soft: #edf5f0;
-  --accent-text: #0f6a37;
-  --danger: #b42318;
+  color-scheme: dark;
+  /* z-index scale: content 0, courier 30, sticky cta 35, nav 40, menu 45, grain 60 */
+  --z-courier: 30;
   --z-cta: 35;
   --z-nav: 40;
   --z-menu: 45;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0d0f0e;
-    --surface: #151816;
-    --surface-2: #1c201e;
-    --ink: #eceeed;
-    --ink-2: #a3aaa6;
-    --ink-3: #848c87;
-    --line: #262b28;
-    --accent: #1f8a4c;
-    --accent-hover: #26a058;
-    --accent-soft: #14251b;
-    --accent-text: #6fcf97;
-    --danger: #f07167;
-  }
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-text: var(--accent-text);
-  --color-danger: var(--danger);
-
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --z-grain: 60;
 }
 
 html {
-  background: var(--bg);
+  background: var(--color-ink-950);
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--color-ink-950);
+  color: var(--color-steel-100);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
-}
-
-h1,
-h2,
-h3 {
-  font-weight: 500;
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--color-signal-500);
+  color: var(--color-ink-950);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--color-signal-400);
   outline-offset: 3px;
+}
+
+/* Wide display cut. */
+.font-wide {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+}
+.font-semiwide {
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  font-variation-settings: "wdth" 108;
+}
+
+/* Fixed film grain on a fixed pseudo-element, so it never repaints on scroll. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Grade so the brand photography sits on the dark stage as one set. */
+.grade {
+  filter: grayscale(0.85) contrast(1.06) brightness(0.8);
+  transition: filter 900ms var(--ease-heavy), transform 1200ms var(--ease-heavy);
+}
+.grade-tint {
+  background: linear-gradient(180deg, rgba(34, 179, 94, 0.16), rgba(7, 10, 9, 0.55));
+  mix-blend-mode: color;
+}
+
+/* Double-bezel shell + core */
+.bezel {
+  border-radius: 1.75rem;
+  padding: 0.375rem;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 0 0 1px rgba(201, 209, 204, 0.07);
+}
+.bezel-core {
+  border-radius: calc(1.75rem - 0.375rem);
+  background: var(--color-ink-900);
+  box-shadow:
+    inset 0 1px 0 rgba(231, 236, 233, 0.06),
+    0 24px 60px -30px rgba(2, 8, 5, 0.9);
+}
+
+/* Range input: hairline track that fills green, round thumb. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-signal-500) var(--fill), rgba(201, 209, 204, 0.12) var(--fill));
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-signal-500) var(--fill), rgba(201, 209, 204, 0.12) var(--fill));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-steel-50);
+  box-shadow: 0 0 0 6px rgba(34, 179, 94, 0.18), 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 300ms var(--ease-heavy);
+}
+.range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-steel-50);
+  box-shadow: 0 0 0 6px rgba(34, 179, 94, 0.18), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+.range:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 10px rgba(34, 179, 94, 0.22), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+select option {
+  background: var(--color-ink-850);
+  color: var(--color-steel-100);
+}
+
+@keyframes dockPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 179, 94, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(34, 179, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 179, 94, 0);
+  }
 }
 
 /* Lenis */
@@ -119,34 +208,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Range input: a thin rule with a round handle. */
-input[type="range"].range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent) 0 var(--fill, 0%), var(--line) var(--fill, 0%));
-  cursor: pointer;
-}
-input[type="range"].range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1.5px solid var(--ink);
-  cursor: grab;
-}
-input[type="range"].range::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1.5px solid var(--ink);
-  cursor: grab;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -154,5 +215,12 @@ input[type="range"].range::-moz-range-thumb {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--color-ink-850) !important;
+    backdrop-filter: none !important;
   }
 }
